@@ -1,4 +1,4 @@
-# Architektur-Portfolio — `portfolio.arcfield.studio`
+# Architektur-Portfolio — `works.arcfield.studio`
 
 Statische GitHub-Pages-Projektseite für das Architektur-Portfolio von Arcfield Studio. Enthält `index.html`, `styles.css`, `privacy.html`, `impressum.html`, `CONTENT.md`, `CNAME` und sechs Projektaufnahmen in `assets/`.
 
@@ -40,5 +40,5 @@ Die geschäftliche Kontaktadresse ist **hello@arcfield.studio**; sie ist auf Por
 | `privacy.html` | Zweisprachige Datenschutzerklärung (DE/EN-Umschalter), statische Seite ohne Formulare |
 | `impressum.html` | Impressum gemäß § 5 DDG in der Light-Shell |
 | `CONTENT.md` | Reine Textfassung der Portfolio-Inhalte und Quellenhinweis |
-| `CNAME` | Custom Domain `portfolio.arcfield.studio` |
+| `CNAME` | Custom Domain `works.arcfield.studio` |
 | `assets/*.jpg` | Die sechs vorhandenen Projektaufnahmen (unverändert) |

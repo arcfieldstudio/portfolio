@@ -1,5 +1,5 @@
 /* ==========================================================================
-   portfolio.arcfield.studio — Interactive Work Index, Switcher & Dossier
+   works.arcfield.studio — Interactive Work Index, Switcher & Dossier
    Zero dependencies · Progressive enhancement · Bilingual (DE / EN)
    ========================================================================== */
 
