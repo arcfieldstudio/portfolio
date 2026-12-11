@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Über dem Strom · Arcfield Studio</title>
+  <meta name="description" content="Über dem Strom: IGA 2027 Besucherzentrum am Kultushafen Duisburg. Interaktives 3D-Architekturmodell im georeferenzierten Duisburg-Kontext mit BIM-Light Baugruppen, Sonnenstand (51,4° N), Echtzeit-Schnitt und synchronisierten Kamerastandpunkten.">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://portfolio.arcfield.studio/ew2/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Über dem Strom · Kultushafen Duisburg">
+  <meta property="og:description" content="IGA 2027 Besucherzentrum am Kultushafen Duisburg: 84,2 m Stahlriegel auf V-Stützen, georeferenziertes 3D-Architekturmodell, BIM-Light, Renderings und Pläne.">
+  <meta property="og:image" content="https://portfolio.arcfield.studio/ew2/assets/hero.webp">
+  <link rel="preload" href="../ceu-2147/assets/fonts/inter-var-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="ew2.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../ceu-2147/vendor/three/three.module.min.js"
+      }
+    }
+  </script>
+<style>
+/* Arcfield-Leiste wie Normwerk */
+.nw-af-strip{position:relative;z-index:30;display:flex;flex:none;align-items:center;gap:28px;height:44px;padding:0 16px;color:#ECECE6;background:#0F0F10;border-bottom:1px solid rgba(255,255,255,.16)}
+.nw-af-brand{display:flex;flex:0 0 auto;align-items:center;gap:9px;color:#ECECE6;text-decoration:none}
+.nw-af-brand img{display:block;width:22px;height:22px;filter:invert(1)}
+.nw-af-brand-text{display:flex;flex-direction:column;font-size:10px;font-weight:700;line-height:1.08;letter-spacing:.24em}
+.nw-af-nav{display:flex;align-items:center;min-width:0;gap:20px}
+.nw-af-nav a{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:#9A978D;text-decoration:none}
+.nw-af-nav a:hover,.nw-af-nav a[aria-current="page"]{color:#ECECE6}
+.nw-af-crumb{flex:0 0 auto;margin-left:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:#ECECE6}
+@media(max-width:760px){.nw-af-strip{gap:14px;padding:0 12px}.nw-af-nav{gap:14px}.nw-hide-s{display:none}}
+.nw-af-strip{position:fixed;top:0;left:0;right:0;z-index:90}
+body{padding-top:calc(var(--topbar-h) + 44px)}
+.ew2-topbar{top:44px}
+html{scroll-padding-top:calc(var(--topbar-h) + 60px)}
+</style>
+<style>/* Arcfield-Leiste: Suche + Sprache */
+.nw-af-tools{margin-left:auto;display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.nw-af-search{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid rgba(255,255,255,.22);border-radius:6px;background:transparent;color:#ECECE6;cursor:pointer;padding:0;text-decoration:none}
+.nw-af-search:hover{border-color:rgba(255,255,255,.55)}
+.nw-af-search svg{width:14px;height:14px}
+.nw-af-lang{height:28px;background:#0F0F10;color:#ECECE6;border:1px solid rgba(255,255,255,.22);border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.06em;padding:0 4px;cursor:pointer;max-width:118px}
+</style>
+<style>/* Arcfield-Leiste: einheitliche Maße */
+.nw-af-strip{box-sizing:border-box;font-size:10px;line-height:1.2}
+.nw-af-brand-text{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+</style><meta name="robots" content="noindex, nofollow">
+</head>
+<body id="top">
+  <a class="skip-link" href="#modell">Zum 3D-Modell springen</a>
+<div class="nw-af-strip">
+<a class="nw-af-brand" href="https://arcfield.studio/"><img src="https://arcfield.studio/assets/arcfield-logo.svg" width="22" height="22" alt="" aria-hidden="true"><span class="nw-af-brand-text"><span>ARC</span><span>PORTFOLIO</span></span></a>
+<nav class="nw-af-nav" aria-label="Main navigation"><a href="https://arcfield.studio/">Overview</a><a href="https://normwerk.arcfield.studio/" class="nw-hide-s">Tools</a><a href="https://portfolio.arcfield.studio/" aria-current="page">Projects</a><a href="https://horizons.arcfield.studio/" class="nw-hide-s">Horizons</a></nav>
+<span class="nw-af-tools"><a class="nw-af-search" href="https://portfolio.arcfield.studio/#work-ledger" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></a><select class="nw-af-lang" aria-label="Choose language"><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="hi">हिन्दी</option><option value="zh">中文</option><option value="ja">日本語</option></select></span>
+</div>
+
+  <!-- ==================== FIXED SWISS-EDITORIAL TOP BAR =================== -->
+  <header class="ew2-topbar">
+    <div class="wrap ew2-topbar__inner">
+      <a class="topbar-back" href="../index.html" aria-label="Zurück zum Architektur-Portfolio">
+        <span class="topbar-mark" aria-hidden="true">AF</span>
+        <span>← Portfolio</span>
+      </a>
+
+      <!-- Minimalistischer Projekt-Switcher (konsistent mit CEU 2147) -->
+      <div class="project-switcher">
+        <button class="switcher-trigger" id="project-switcher-btn" type="button" aria-expanded="false" aria-controls="project-switcher-menu">
+          <span class="switcher-dot" aria-hidden="true"></span>
+          <span>01 / 05<span class="hide-xs"> Über dem Strom</span></span>
+          <span class="switcher-caret" aria-hidden="true">▾</span>
+        </button>
+        <ul class="switcher-menu" id="project-switcher-menu" hidden>
+          <li class="switcher-menu__head">portfolio.arcfield.studio · Arbeiten</li>
+          <li><a href="../index.html"><span>Übersicht · Portfolio</span><span class="switcher-menu__idx">Index</span></a></li>
+          <li><a href="index.html" aria-current="page"><span>Über dem Strom</span><span class="switcher-menu__idx">01 · 3D</span></a></li>
+          <li><a href="../flow-and-grow/"><span>Flow &amp; Grow</span><span class="switcher-menu__idx">02</span></a></li>
+          <li><a href="../index.html?work=xenia"><span>Xenia · Campus am See</span><span class="switcher-menu__idx">03</span></a></li>
+          <li><a href="../index.html?work=riftgarden"><span>Riftgarden</span><span class="switcher-menu__idx">04</span></a></li>
+          <li><a href="../ceu-2147/"><span>Habitat 7 / CEU 2147</span><span class="switcher-menu__idx">05 · 3D</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="topbar-nav" aria-label="Kapitelnavigation">
+        <a href="#modell">3D-Modell</a>
+        <a href="#konstruktion">Konstruktion</a>
+        <a href="#renderings">Renderings</a>
+        <a href="#plaene">Pläne</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ==================== HERO & PROJEKT-TELEMETRIE ===================== -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Über dem Strom</p>
+            <h1>Über dem Strom</h1>
+            <p class="hero-sub">IGA 2027 Besucherzentrum am Kultushafen Duisburg — zwischen Rhein, Rheinpark und Hochfelder Eisenbahnbrücke.</p>
+            <p class="hero-lede">
+              Ein 84,2 Meter langer Stahlriegel auf filigranen V-Stützen überspannt den Hochwasserschutzdamm und kragt bis zu 6 Meter über das Wasser aus. Darunter bleibt der Damm als begehbare Promenadenlandschaft lesbar; ein zentraler Kern verknüpft Fähranleger, Mobility Hub, Ausstellungsforen, Gastronomie und das begehbare Dach.
+            </p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="#modell">Interaktives 3D-Modell ↓</a>
+              <a class="btn-ghost" href="#plaene">6 Prüfungspläne A3</a>
+            </div>
+          </div>
+
+          <dl class="hero-specs" aria-label="Projektkenndaten">
+            <div class="spec-item">
+              <dt>Standort</dt>
+              <dd>Kultushafen Duisburg · Rhein-km 774,4</dd>
+              <span class="spec-meta">51,4076° N · 6,7470° E · E0 = 24,65 m NHN</span>
+            </div>
+            <div class="spec-item">
+              <dt>Brückenriegel</dt>
+              <dd>84,2 m × 13,7 m · h = 14,3 m</dd>
+              <span class="spec-meta">6,0 m Auskragung Rhein · 6,5 m lichte Höhe</span>
+            </div>
+            <div class="spec-item">
+              <dt>Flächenprogramm</dt>
+              <dd>3.718 m² NRF + 1.025 m² Dach</dd>
+              <span class="spec-meta">4 Ebenen (E0–E3) · 930 m² Südliche Piazza</span>
+            </div>
+            <div class="spec-item">
+              <dt>Hochwasserschutz</dt>
+              <dd>HQ<sub>extrem</sub> +5,85 m (30,50 m NHN)</dd>
+              <span class="spec-meta">Damm + mobile Schotten · MW −3,10 m</span>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERAKTIVES 3D-ARCHITEKTURMODELL ============= -->
+    <section id="modell" class="studio-section" aria-labelledby="modell-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow">01 · Interaktives Architekturmodell · Georeferenziert (EPSG:25832)</span>
+            <h2 id="modell-title">Modell, Kontext &amp; Standpunkte</h2>
+          </div>
+          <p class="sec-sub">
+            Eingenordetes 3D-Modell im realen Duisburg-Kontext (OpenGeodata.NRW DGM1 + LoD2). Klicken Sie auf die 3D-Kameramarker (Punkt + Sichtrichtung) für deckungsgleiche 3D↔Render-Überblendung.
+          </p>
+        </div>
+
+        <!-- Obere Kamera- & Darstellungsleiste -->
+        <div class="studio-toolbar" role="toolbar" aria-label="Kameraansichten und Darstellung">
+          <div class="toolbar-group" role="group" aria-label="Kamera-Presets">
+            <span class="toolbar-label">Ansicht</span>
+            <button type="button" class="pill-btn is-active" data-preset="overview">Übersicht</button>
+            <button type="button" class="pill-btn" data-preset="k1">K1 · Rheinseite</button>
+            <button type="button" class="pill-btn" data-preset="k2">Ankunft</button>
+            <button type="button" class="pill-btn" data-preset="k3">K3 · Rheinpark</button>
+            <button type="button" class="pill-btn" data-preset="k4">K4 · Westpromenade</button>
+            <button type="button" class="pill-btn" data-preset="section">Längsschnitt</button>
+          </div>
+
+          <div class="toolbar-group" role="group" aria-label="Darstellungsmodus">
+            <button type="button" class="pill-btn" id="gipsBtn" aria-pressed="false" title="Wechsel zwischen Materialansicht und weißem Wettbewerbs-Gipsmodell">Gipsmodell</button>
+            <button type="button" class="pill-btn is-active" id="markersBtn" aria-pressed="true" title="3D-Kamerastandpunkte mit Sichtrichtung ein-/ausblenden">Standpunkte</button>
+            <button type="button" class="pill-btn" id="rotateBtn" aria-pressed="false">Orbit</button>
+            <button type="button" class="pill-btn" id="resetBtn" title="Kamera, Schnitt und Filter zurücksetzen">Reset</button>
+          </div>
+        </div>
+
+        <!-- 16:9 3D-Bühne + Deckungsgleiche Render-Überblendung + 3D-Marker -->
+        <div class="viewer-stage" id="viewer">
+          <img class="viewer-poster" id="viewer-poster" src="assets/base-renders/k1-rheinseite.png" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
+          <canvas id="model-canvas" aria-label="Interaktives 3D-Architekturmodell Über dem Strom am Kultushafen Duisburg"></canvas>
+
+          <!-- Deckungsgleiche 3D <-> Render Überblendung -->
+          <div class="render-overlay" id="render-overlay" hidden>
+            <img class="render-overlay__img" id="crossfade-img" src="" alt="">
+            <div class="wipe-divider" id="wipe-divider" hidden>
+              <span class="wipe-divider__tag wipe-divider__tag--l">Render</span>
+              <span class="wipe-divider__tag wipe-divider__tag--r">3D</span>
+            </div>
+          </div>
+
+          <!-- Projizierte 2D/3D Kamerastandpunkt-Marker mit Sichtrichtungspfeil -->
+          <div class="viewer-pins" id="pins" aria-label="Kamerastandpunkte im Modell"></div>
+
+          <!-- Lade-Chip -->
+          <div class="viewer-loader" id="viewer-loader" aria-live="polite">
+            <span class="loader-dot" aria-hidden="true"></span>
+            <span id="viewer-loader-text">3D-Modell &amp; Duisburg-Kontext werden geladen …</span>
+          </div>
+
+          <!-- Nordpfeil & Live-Telemetrie -->
+          <div class="stage-compass" aria-label="Nordausrichtung">
+            <svg class="compass-rose" id="compass-rose" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+              <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1"/>
+              <polygon points="18,4 21.5,18 18,15.5 14.5,18" fill="var(--signal)"/>
+              <polygon points="18,32 14.5,18 18,20.5 21.5,18" fill="currentColor" fill-opacity="0.35"/>
+            </svg>
+            <div class="compass-meta">
+              <span class="compass-n">N · 51,41°</span>
+              <span class="compass-sun" id="hud-sun-readout">Sonne 15:30</span>
+            </div>
+          </div>
+
+          <!-- Fehlermeldung (falls WebGL/Fetch nicht verfügbar) -->
+          <p class="viewer-note" id="viewer-note" hidden>
+            Das 3D-Modell konnte hier nicht geladen werden. Bitte über einen lokalen HTTP-Server oder portfolio.arcfield.studio/ew2/ öffnen. Renderings und Pläne unten zeigen das gesamte Projekt.
+          </p>
+
+          <!-- Aktiver Standpunkt: Deckungsgleiche 3D <-> Render Crossfade-Leiste -->
+          <div class="crossfade-dock" id="crossfade-dock" hidden>
+            <div class="crossfade-head">
+              <span class="crossfade-code" id="cf-code">K1</span>
+              <div class="crossfade-titles">
+                <strong id="cf-title">Rheinseite &amp; Pavillons</strong>
+                <span id="cf-sub">Deckungsgleiche 3D↔Render-Überblendung</span>
+              </div>
+              <button type="button" class="cf-close" id="cf-close" aria-label="Standpunkt-Überblendung schließen">×</button>
+            </div>
+
+            <div class="crossfade-controls" id="cf-blend-controls">
+              <button type="button" class="cf-step" data-cf-val="0">3D</button>
+              <input type="range" id="cf-range" min="0" max="100" step="1" value="0" aria-label="Überblendung 3D zu Rendering">
+              <button type="button" class="cf-step" data-cf-val="100">Render</button>
+              <span class="cf-pct" id="cf-pct">0%</span>
+              <button type="button" class="cf-mode" id="cf-mode-btn" aria-pressed="false" title="Zwischen Deckkraft-Überblendung und Vorher/Nachher-Teilung wechseln">Split</button>
+              <button type="button" class="cf-mode" id="cf-legacy-btn" title="Original-Rendering aus der Endabgabe im Vollbild öffnen">Endabgabe ↗</button>
+            </div>
+
+            <div class="crossfade-interior" id="cf-interior-controls" hidden>
+              <span class="cf-interior-note">Innenraum-Standpunkt · Kamera im Gebäude ausgerichtet</span>
+              <button type="button" class="cf-mode is-primary" id="cf-open-interior">Innenraum-Rendering öffnen ↗</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strukturierte 2-Spalten-Workbench unterhalb der 3D-Bühne -->
+        <div class="workbench-grid">
+          <!-- Linke Spalte: Sonnenstand, Echtzeit-Schnitt & Standpunkt-Index -->
+          <div class="wb-col">
+            <div class="wb-card">
+              <div class="wb-card__head">
+                <h3>Sonnenstand · Duisburg (51,41° N)</h3>
+                <span class="wb-mono" id="sun-metrics">Höhe 38° · SW</span>
+              </div>
+              <div class="season-pills" role="group" aria-label="Jahreszeit">
+                <button type="button" class="mini-pill" data-season="spring">21. Mär</button>
+                <button type="button" class="mini-pill is-active" data-season="summer">21. Jun</button>
+                <button type="button" class="mini-pill" data-season="autumn">21. Sep</button>
+                <button type="button" class="mini-pill" data-season="winter">21. Dez</button>
+              </div>
+              <div class="slider-row">
+                <label for="sunRange">Uhrzeit</label>
+                <input type="range" id="sunRange" min="5.5" max="21.5" step="0.25" value="15.5">
+                <output class="wb-val" id="sunVal" for="sunRange">15:30 Uhr</output>
+              </div>
+            </div>
+
+            <div class="wb-card">
+              <div class="wb-card__head">
+                <h3>Echtzeit-Schnitt (Clipping Plane)</h3>
+                <span class="wb-mono" id="clipVal">Aus</span>
+              </div>
+              <div class="season-pills" role="group" aria-label="Schnittebene">
+                <button type="button" class="mini-pill is-active" data-clip-mode="off">Aus</button>
+                <button type="button" class="mini-pill" data-clip-mode="long">Längsschnitt</button>
+                <button type="button" class="mini-pill" data-clip-mode="cross">Querschnitt</button>
+                <button type="button" class="mini-pill" data-clip-mode="horiz">Geschossschnitt</button>
+              </div>
+              <div class="slider-row">
+                <label for="clipRange">Schnittlage</label>
+                <input type="range" id="clipRange" min="-60" max="60" step="0.5" value="60" disabled>
+                <output class="wb-val" id="clipMeters" for="clipRange">—</output>
+              </div>
+            </div>
+
+            <div class="wb-card">
+              <div class="wb-card__head">
+                <h3>Kamerastandpunkte (Punkt &amp; Sichtrichtung)</h3>
+                <span class="wb-mono">4 Außen · 2 Innen</span>
+              </div>
+              <ul class="standpoint-list" id="standpoint-list">
+                <!-- Wird dynamisch aus assets/cameras.json gefüllt -->
+              </ul>
+            </div>
+          </div>
+
+          <!-- Rechte Spalte: BIM-Light Baugruppen & Ebenen/NRF-Daten -->
+          <div class="wb-col">
+            <div class="wb-card">
+              <div class="wb-card__head">
+                <h3>BIM-Light · Baugruppen (6 Layer)</h3>
+                <button type="button" class="text-btn" id="showAllGroupsBtn">Alle einblenden</button>
+              </div>
+              <ul class="bim-list" id="bim-list">
+                <!-- Wird dynamisch aus assets/ew2-bim.json gefüllt -->
+              </ul>
+              <p class="wb-footnote">
+                Quelle: Arbeitskopie <code>EW2_web_master.3dm</code> + OpenGeodata.NRW DGM1/LoD2 (EPSG:25832) · Draco-komprimiertes glTF 2.0.
+              </p>
+            </div>
+
+            <div class="wb-card">
+              <div class="wb-card__head">
+                <h3>Ebenen, Höhenkoten &amp; Raumprogramm (NRF)</h3>
+                <span class="wb-mono">E0 ±0,00 = 24,65 m NHN</span>
+              </div>
+              <div class="level-tabs" id="level-tabs" role="tablist" aria-label="Gebäudeebenen">
+                <!-- Dynamisch aus ew2-bim.json -->
+              </div>
+              <div class="level-panel" id="level-panel" role="tabpanel">
+                <!-- Dynamisch aus ew2-bim.json -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02 · STÄDTEBAU & LAGEPLAN ===================== -->
+    <section id="lageplan" class="editorial-section editorial-section--pure">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow">02 · Städtebau &amp; Georeferenz</span>
+            <h2>Schnittstelle Rhein, Rheinpark &amp; Kultushafen</h2>
+          </div>
+          <p class="sec-sub">
+            Am Rheinkilometer 774,4 verknüpft das Besucherzentrum das neue Stadtquartier Rheinort, den Rheinpark und die historische Hochfelder Eisenbahnbrücke zu einem offenen Knoten am Wasser. Der Lageplan wird als Vorschau gezeigt — volle Auflösung auf Anfrage an <a href="mailto:hello@arcfield.studio">hello@arcfield.studio</a>.
+          </p>
+        </div>
+
+        <figure class="plate-card">
+          <button type="button" class="plate-zoom" data-lightbox-src="assets/lageplan.jpg" data-lightbox-cap="Lageplan Dachaufsicht 1:200 — Ausschnitt aus Planblatt 05 (Prüfungsplakat A3)">
+            <img src="assets/lageplan.jpg" alt="Lageplan Dachaufsicht 1:200 des Besucherzentrums am Kultushafen Duisburg" width="1000" height="698" loading="lazy" decoding="async">
+            <span class="zoom-badge">Zoom ↗</span>
+          </button>
+          <figcaption class="plate-cap">
+            <span>Lageplan Dachaufsicht 1:200 — Ausschnitt aus Planblatt 05 (Druckfassung A3)</span>
+            <span class="wb-mono">51°24'27"N · 6°44'49"E</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ==================== 03 · KONSTRUKTION & RESILIENZ ================= -->
+    <section id="konstruktion" class="editorial-section">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow">03 · Konstruktion, Hochwasserschutz &amp; Raumfolge</span>
+            <h2>84,2 m Stahlriegel auf V-Stützen</h2>
+          </div>
+          <p class="sec-sub">
+            Entwurf, Stahlbau und gestaffeltes Hochwasser-Resilienzsystem bis HQ<sub>extrem</sub> (+5,85 m) greifen in einem klar ablesbaren Baukörper ineinander.
+          </p>
+        </div>
+
+        <div class="editorial-two-col">
+          <div class="prose-blocks">
+            <article class="prose-block">
+              <h3>Hauptriegel &amp; Durchlässigkeit</h3>
+              <p>
+                Der 84,2 Meter lange und 13,7 Meter breite Stahlriegel spannt auf filigranen V-Stützen frei über den Hochwasserschutzdamm und kragt bis zu 6 Meter über den Strom aus. Mit 6,5 Metern lichter Höhe über der Dock-Piazza bleibt der Damm als begehbare Landschaft durchgängig erlebbar — der Blick über den Rhein bleibt unverstellt.
+              </p>
+            </article>
+
+            <article class="prose-block">
+              <h3>Gestaffeltes Resilienzsystem</h3>
+              <p>
+                Ein umlaufendes Dammbauwerk übernimmt den primären Hochwasserschutz und fasst den Ankunftshof. Bei Extremhochwasser bis HQ<sub>extrem</sub> (+5,85 m / 30,50 m NHN) erhöhen mobile Aluminium- und Stahlschotten die Dammkrone; verankerte Fassadenschotten und flutresistente Materialien sichern die Sockelebene E0.
+              </p>
+            </article>
+
+            <article class="prose-block">
+              <h3>Vom Fähranleger aufs Activated Rooftop</h3>
+              <p>
+                Besucher erreichen das Haus über Fähranleger, Radschnellweg und den Mobility Hub auf Ebene 0 (1.700 m² NRF). Ein zentraler Erschließungskern verknüpft Foyer und Infozentrum mit Forum Duisburg und Stadtgalerie (E1 · +2,90 m), dem schwebenden Brückengeschoss mit Kultus-Bar und Panorama-Forum (E2 · +6,80 m) sowie den begehbaren Sky-Pavillons und Botanic-Trails auf dem Dach (E3 · +11,10 m).
+              </p>
+            </article>
+          </div>
+
+          <div class="aside-stack">
+            <figure class="plate-card">
+              <button type="button" class="plate-zoom" data-lightbox-src="assets/render-01.webp" data-lightbox-cap="01 · Axonometrie — graues Architekturmodell mit Eisenbahnbrücke und Kultushafen">
+                <img src="assets/render-01.webp" alt="Axonometrie des Besucherzentrums als graues Modell mit Hochfelder Eisenbahnbrücke" width="1600" height="833" loading="lazy" decoding="async">
+                <span class="zoom-badge">Zoom ↗</span>
+              </button>
+              <figcaption class="plate-cap">
+                <span>Axonometrie — Tragstruktur, Damm &amp; Brückenkontext</span>
+                <span class="wb-mono">M 1:500</span>
+              </figcaption>
+            </figure>
+
+            <table class="datum-table" aria-label="Höhenkoten und Flächen">
+              <thead>
+                <tr>
+                  <th>Ebene / Marke</th>
+                  <th>Relativ</th>
+                  <th>NHN</th>
+                  <th>NRF</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>E3 · Activated Rooftop</td><td>+11,10 m</td><td>35,75 m</td><td>1.025 m²</td></tr>
+                <tr><td>E2 · Brückengeschoss</td><td>+6,80 m</td><td>31,45 m</td><td>1.030 m²</td></tr>
+                <tr class="is-accent"><td>HQ<sub>extrem</sub> Hochwasser</td><td>+5,85 m</td><td>30,50 m</td><td>—</td></tr>
+                <tr><td>E1 · Forum &amp; Galerie</td><td>+2,90 m</td><td>27,55 m</td><td>988 m²</td></tr>
+                <tr><td>E0 · Ankunft &amp; Mobility</td><td>±0,00 m</td><td>24,65 m</td><td>1.700 m²</td></tr>
+                <tr><td>MW · Rhein / Kultushafen</td><td>−3,10 m</td><td>21,55 m</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04 · RENDERINGS =============================== -->
+    <section id="renderings" class="editorial-section editorial-section--pure">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow">04 · Visualisierungen (Endabgabe)</span>
+            <h2>Material, Licht &amp; Raumsequenz</h2>
+          </div>
+          <p class="sec-sub">
+            Alle acht Perspektiven der Endabgabe mit Aluminium-Streckmetall, Eichen- und Kiefernholz, Profilitglas und lebendigem Uferraum — klickbar für Zoom- &amp; Pan-Ansicht.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="plate-card">
+            <button type="button" class="plate-zoom" data-lightbox-src="assets/render-01.webp" data-lightbox-cap="01 · Axonometrie — graues Modell">
+              <img src="assets/render-01.webp" alt="Axonometrie des Besucherzentrums als graues Architekturmodell" width="1600" height="833" loading="lazy" decoding="async">
+              <span class="zoom-badge">Zoom ↗</span>
+            </button>
+            <figcaption class="plate-cap"><span>01 · Axonometrie — graues Modell</span></figcaption>
+          </figure>
+          <figure class="plate-card">
+            <button type="button" class="plate-zoom" data-lightbox-src="assets/render-02.webp" data-lightbox-cap="02 · Perspektive von der Rheinseite (SW → NO) · Standpunkt K1">
+              <img src="assets/render-02.webp" alt="Perspektive des Besucherzentrums von der Rheinseite mit V-Stützen und Streckmetallfassade" width="1600" height="626" loading="lazy" decoding="async">
+              <span class="zoom-badge">Zoom ↗</span>
+            </button>
+            <figcaption class="plate-cap"><span>02 · Perspektive Rheinseite</span><span class="wb-mono">K1</span></figcaption>
+          </figure>
+          <figure class="plate-card">
+            <button type="button" class="plate-zoom" data-lightbox-src="assets/render-03.webp" data-lightbox-cap="03 · Östlicher Außenbereich (Tag) — Ankunft & Mobility Hub · Standpunkt Ankunft">
+              <img src="assets/render-03.webp" alt="Östlicher Außenbereich am Tag mit Ankunftsplatz, Mobility Hub und transparenter Streckmetallhülle" width="1600" height="772" loading="lazy" decoding="async">
+              <span class="zoom-badge">Zoom ↗</span>
+            </button>
+            <figcaption class="plate-cap"><span>03 · Östlicher Außenbereich (Tag)</span><span class="wb-mono">Ankunft</span></figcaption>
+          </figure>
+          <figure class="plate-card">
+            <button type="button" class="plate-zoom" data-lightbox-src="assets/render-04.webp" data-lightbox-cap="04 · Östlicher Außenbereich (Nacht) — beleuchteter Brückenriegel">
+              <img src="assets/render-04.webp" alt="Östlicher Außenbereich bei Nacht mit warm beleuchtetem Foyer und Brückengeschoss" width="1600" height="720" loading="lazy" decoding="async">
+              <span class="zoom-badge">Zoom ↗</span>
+            </button>
+            <figcaption class="plate-cap"><span>04 · Östlicher Außenbereich (Nacht)</span><span class="wb-mono">Ankunft</span></figcaption>
+          </figure>
+          <figure class="plate-card">
+            <button type="button" class="plate-zoom" data-lightbox-src="assets/render-05.webp" data-lightbox-cap="05 · Foyer & Verteiler (Ebene 0) — Standortmodell, Treppe & Kern · Standpunkt I1">
+              <img src="assets/render-05.webp" alt="Innenraum Foyer Ebene 0 mit Holzoberflächen, V-Stützen und Standortmodell" width="1600" height="846" loading="lazy" decoding="async">
+              <span class="zoom-badge">Zoom ↗</span>
+            </button>
+            <figcaption class="plate-cap"><span>05 · Foyer &amp; Verteiler (Ebene 0)</span><span class="wb-mono">I1</span></figcaption>
+          </figure>
+          <figure class="plate-card">
+            <button type="button" class="plate-zoom" data-lightbox-src="assets/render-06.webp" data-lightbox-cap="06 · Kultus-Bar & Panorama-Forum (Ebene 2) — Blick durch Streckmetall zum Rhein · Standpunkt I2">
+              <img src="assets/render-06.webp" alt="Innenraum Kultus-Bar auf Ebene 2 mit Blick durch die Streckmetallfassade über den Rhein" width="1600" height="893" loading="lazy" decoding="async">
+              <span class="zoom-badge">Zoom ↗</span>
+            </button>
+            <figcaption class="plate-cap"><span>06 · Kultus-Bar (Ebene 2)</span><span class="wb-mono">I2</span></figcaption>
+          </figure>
+          <figure class="plate-card">
+            <button type="button" class="plate-zoom" data-lightbox-src="assets/render-07.webp" data-lightbox-cap="07 · Nördlicher Eingang & Dach-Fassadentreppe · Standpunkt K3">
+              <img src="assets/render-07.webp" alt="Nördlicher Eingang vom Rheinpark mit äußerer Fassadentreppe aufs Dach" width="1600" height="691" loading="lazy" decoding="async">
+              <span class="zoom-badge">Zoom ↗</span>
+            </button>
+            <figcaption class="plate-cap"><span>07 · Nördlicher Eingang &amp; Fassadentreppe</span><span class="wb-mono">K3</span></figcaption>
+          </figure>
+          <figure class="plate-card">
+            <button type="button" class="plate-zoom" data-lightbox-src="assets/render-08.webp" data-lightbox-cap="08 · Westlicher Außenbereich — Rheinseite, Gründächer & Kultushafen · Standpunkt K4">
+              <img src="assets/render-08.webp" alt="Westlicher Außenbereich mit Hochfelder Eisenbahnbrücke, Gründächern und Kultushafen" width="1600" height="721" loading="lazy" decoding="async">
+              <span class="zoom-badge">Zoom ↗</span>
+            </button>
+            <figcaption class="plate-cap"><span>08 · Westlicher Außenbereich</span><span class="wb-mono">K4</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05 · PRÄSENTATIONSPLÄNE A3 ==================== -->
+    <section id="plaene" class="editorial-section">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow">05 · Prüfungspläne (A3 · Druckfassung)</span>
+            <h2>Sechs Planblätter der Endabgabe</h2>
+          </div>
+          <p class="sec-sub">
+            Grundrisse, Schnitte, Ansichten, Lageplan 1:200 und Konstruktionsdetails. Die Blätter werden als Vorschau gezeigt — volle Auflösung auf Anfrage an <a href="mailto:hello@arcfield.studio">hello@arcfield.studio</a>.
+          </p>
+        </div>
+
+        <div class="plans-grid">
+          <figure class="plate-card">
+            <button type="button" class="plate-zoom" data-lightbox-src="assets/plan-01.webp" data-lightbox-cap="Blatt 01 · Konzept, Umgebungskarte, Axonometrie & Außenperspektive">
+              <img src="assets/plan-01.webp" alt="Planblatt 1 mit Konzept, Umgebungskarte und Perspektive" width="1000" height="1111" loading="lazy" decoding="async">
+              <span class="zoom-badge">Zoom ↗</span>
+            </button>
+            <figcaption class="plate-cap"><span>Blatt 01 · Konzept &amp; Umgebung</span><span class="wb-mono">A3</span></figcaption>
+          </figure>
+          <figure class="plate-card">
+            <button type="button" class="plate-zoom" data-lightbox-src="assets/plan-02.webp" data-lightbox-cap="Blatt 02 · Ebene 0 (±0,00 m) — Ankunft, Mobility Hub, Info IGA & Resilienz">
+              <img src="assets/plan-02.webp" alt="Planblatt 2 mit Grundriss Ebene 0 Ankunft Service und Resilienz" width="1000" height="1111" loading="lazy" decoding="async">
+              <span class="zoom-badge">Zoom ↗</span>
+            </button>
+            <figcaption class="plate-cap"><span>Blatt 02 · Ebene 0 — Ankunft &amp; Resilienz</span><span class="wb-mono">A3</span></figcaption>
+          </figure>
+          <figure class="plate-card">
+            <button type="button" class="plate-zoom" data-lightbox-src="assets/plan-03.webp" data-lightbox-cap="Blatt 03 · Ebene 1 (+2,90 m) & Ebene 2 (+6,80 m) — Forum, Brückengeschoss & Gastro">
+              <img src="assets/plan-03.webp" alt="Planblatt 3 mit Grundrissen Ebene 1 und Ebene 2" width="1000" height="1111" loading="lazy" decoding="async">
+              <span class="zoom-badge">Zoom ↗</span>
+            </button>
+            <figcaption class="plate-cap"><span>Blatt 03 · Ebene 1 &amp; 2 — Forum &amp; Brücke</span><span class="wb-mono">A3</span></figcaption>
+          </figure>
+          <figure class="plate-card">
+            <button type="button" class="plate-zoom" data-lightbox-src="assets/plan-04.webp" data-lightbox-cap="Blatt 04 · Ebene 3 (+11,10 m) — Activated Rooftop, Sky-Pavillons & Längsschnitt">
+              <img src="assets/plan-04.webp" alt="Planblatt 4 mit Dachaufsicht Ebene 3 und Schnitten" width="1000" height="1111" loading="lazy" decoding="async">
+              <span class="zoom-badge">Zoom ↗</span>
+            </button>
+            <figcaption class="plate-cap"><span>Blatt 04 · Ebene 3 — Rooftop &amp; Schnitte</span><span class="wb-mono">A3</span></figcaption>
+          </figure>
+          <figure class="plate-card">
+            <button type="button" class="plate-zoom" data-lightbox-src="assets/plan-05.webp" data-lightbox-cap="Blatt 05 · Lageplan 1:200, Ansichten & Hochwasserschutz-Details">
+              <img src="assets/plan-05.webp" alt="Planblatt 5 mit Lageplan 1:200 und Ansichten" width="1000" height="1111" loading="lazy" decoding="async">
+              <span class="zoom-badge">Zoom ↗</span>
+            </button>
+            <figcaption class="plate-cap"><span>Blatt 05 · Lageplan 1:200 &amp; Ansichten</span><span class="wb-mono">A3</span></figcaption>
+          </figure>
+          <figure class="plate-card">
+            <button type="button" class="plate-zoom" data-lightbox-src="assets/plan-06.webp" data-lightbox-cap="Blatt 06 · Visualisierungen, Raumsequenz & Innenraumperspektiven">
+              <img src="assets/plan-06.webp" alt="Planblatt 6 mit Visualisierungen und Perspektiven" width="1000" height="1111" loading="lazy" decoding="async">
+              <span class="zoom-badge">Zoom ↗</span>
+            </button>
+            <figcaption class="plate-cap"><span>Blatt 06 · Visualisierungen &amp; Sequenz</span><span class="wb-mono">A3</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SWISS COLOPHON FOOTER ========================= -->
+    <footer class="colophon">
+      <div class="wrap">
+        <div class="colophon-grid">
+          <div class="colophon-col">
+            <h3>Projekt &amp; Modul</h3>
+            <p><strong>Über dem Strom</strong></p>
+          </div>
+          <div class="colophon-col">
+            <h3>Werkzeugkette</h3>
+            <p>ArchiCAD / Rhino 9 (6 BIM-Layer)<br>OpenGeodata.NRW DGM1 + LoD2 (EPSG:25832)<br>Blender 5.3 · Cycles AO · Draco glTF · Three.js</p>
+          </div>
+          <div class="colophon-col">
+            <h3>Portfolio-Ökosystem</h3>
+            <ul>
+              <li><a href="../index.html">portfolio.arcfield.studio →</a></li>
+              <li><a href="../ceu-2147/">CEU 2147 — Core Extractor Unit →</a></li>
+              <li><a href="https://arcfield.studio/" target="_blank" rel="noopener">arcfield.studio →</a></li>
+            </ul>
+          </div>
+          <div class="colophon-col">
+            <h3>Kontakt &amp; Rechtliches</h3>
+            <ul>
+              <li><a href="mailto:hello@arcfield.studio">hello@arcfield.studio</a></li>
+              <li><a href="../privacy.html">Datenschutz</a></li>
+              <li><a href="../impressum.html">Impressum</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="colophon-bottom">
+          <span>© 2026 Arcfield Studio</span>
+          <span>Kultushafen Duisburg · Zero-CDN</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== ZOOM & PAN LIGHTBOX ============================= -->
+  <div class="poster-lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bild- und Planansicht" hidden>
+    <div class="lightbox-bar">
+      <span class="lightbox-caption" id="lightboxCap"></span>
+      <div class="lightbox-actions">
+        <div class="lightbox-group" role="group" aria-label="Zoom-Stufe">
+          <button class="lightbox-btn" type="button" data-lb-zoom="1" aria-pressed="true">100%</button>
+          <button class="lightbox-btn" type="button" data-lb-zoom="1.75" aria-pressed="false">175%</button>
+          <button class="lightbox-btn" type="button" data-lb-zoom="2.5" aria-pressed="false">250%</button>
+        </div>
+        <button class="lightbox-btn" id="lightboxClose" type="button">× Schließen (ESC)</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightboxStage">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="">
+      <span class="lightbox-hint">Mausrad / Doppelklick zum Zoomen · Ziehen zum Verschieben</span>
+    </div>
+  </div>
+
+  <script type="module" src="ew2.js"></script>
+<script>(function(){var K="arcfield-language",A="arcfield-alpha-language",L=["en","de","fr","es","hi","zh","ja"];function g(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}var q=new URLSearchParams(location.search).get("lang");var cur=L.indexOf(q)>-1?q:(L.indexOf(g(K))>-1?g(K):(L.indexOf(g(A))>-1?g(A):"en"));var sel=document.querySelector(".nw-af-lang");if(sel){sel.value=cur;sel.addEventListener("change",function(){var v=sel.value;s(K,v);s(A,v);var p=new URLSearchParams(location.search);p.set("lang",v);location.search=p.toString();});}})();</script></body>
+</html>

@@ -1,0 +1,297 @@
+{
+  "coordinateSystem": "glTF Y-up, True North aligned (+X=East, +Y=Up, -Z=North, 1 unit = 1 m)",
+  "origin": {
+    "lat": 51.407605,
+    "lon": 6.747008,
+    "epsg25832": [
+      343306.564,
+      5697562.179
+    ],
+    "z0NhnM": 24.65
+  },
+  "aspect": "16:9",
+  "presets": [
+    {
+      "id": "overview",
+      "label": "Übersicht Duisburg",
+      "fov": 36.0,
+      "position": [
+        -230.0,
+        165.0,
+        250.0
+      ],
+      "target": [
+        0.0,
+        4.0,
+        -10.0
+      ],
+      "direction": [
+        0.6011,
+        -0.4208,
+        -0.6795
+      ]
+    },
+    {
+      "id": "k1",
+      "label": "Rheinseite & Pavillons",
+      "fov": 36.0,
+      "position": [
+        -120.0,
+        21.0,
+        72.0
+      ],
+      "target": [
+        -12.0,
+        5.5,
+        -8.0
+      ],
+      "direction": [
+        0.7983,
+        -0.1146,
+        -0.5913
+      ]
+    },
+    {
+      "id": "k2",
+      "label": "Ankunft & Mobility Hub",
+      "fov": 38.0,
+      "position": [
+        76.0,
+        8.0,
+        54.0
+      ],
+      "target": [
+        -10.0,
+        6.8,
+        -6.0
+      ],
+      "direction": [
+        -0.8201,
+        -0.0114,
+        -0.5721
+      ]
+    },
+    {
+      "id": "k3",
+      "label": "Rheinpark & Nordeingang",
+      "fov": 42.0,
+      "position": [
+        44.0,
+        15.0,
+        -60.0
+      ],
+      "target": [
+        -18.0,
+        6.2,
+        -10.0
+      ],
+      "direction": [
+        -0.7737,
+        -0.1098,
+        0.624
+      ]
+    },
+    {
+      "id": "k4",
+      "label": "Westpromenade & Hafen",
+      "fov": 36.0,
+      "position": [
+        -130.0,
+        22.0,
+        -18.0
+      ],
+      "target": [
+        -6.0,
+        5.0,
+        2.0
+      ],
+      "direction": [
+        0.9783,
+        -0.1341,
+        0.1578
+      ]
+    },
+    {
+      "id": "section",
+      "label": "Längsschnitt West",
+      "fov": 34.0,
+      "position": [
+        -165.0,
+        18.0,
+        -2.0
+      ],
+      "target": [
+        0.0,
+        5.5,
+        -2.0
+      ],
+      "direction": [
+        0.9971,
+        -0.0755,
+        -0.0
+      ]
+    }
+  ],
+  "standpoints": [
+    {
+      "id": "k1",
+      "code": "K1",
+      "kind": "exterior",
+      "label": "Rheinseite & Pavillons",
+      "subtitle": "Südwest-Perspektive über dem Rhein Richtung Nordost",
+      "fov": 36.0,
+      "position": [
+        -120.0,
+        21.0,
+        72.0
+      ],
+      "target": [
+        -12.0,
+        5.5,
+        -8.0
+      ],
+      "direction": [
+        0.7983,
+        -0.1146,
+        -0.5913
+      ],
+      "baseRender": "base-renders/k1-rheinseite.png",
+      "legacyRender": "render-02.webp",
+      "renderLabel": "Perspektive von der Rheinseite (SW → NO)",
+      "finalRender": "base-renders/k1-final.jpg"
+    },
+    {
+      "id": "k2",
+      "code": "K2",
+      "kind": "exterior",
+      "label": "Ankunft & Mobility Hub",
+      "subtitle": "Südöstlicher Ankunftsplatz auf Augenhöhe Richtung Westnordwest",
+      "fov": 38.0,
+      "position": [
+        76.0,
+        8.0,
+        54.0
+      ],
+      "target": [
+        -10.0,
+        6.8,
+        -6.0
+      ],
+      "direction": [
+        -0.8201,
+        -0.0114,
+        -0.5721
+      ],
+      "baseRender": "base-renders/k2-ankunft.png",
+      "legacyRender": "render-03.webp",
+      "renderLabel": "Östlicher Außenbereich — Mobility Hub & Ankunft (SO → WNW)",
+      "finalRender": "base-renders/k2-final.jpg"
+    },
+    {
+      "id": "k3",
+      "code": "K3",
+      "kind": "exterior",
+      "label": "Rheinpark & Nordeingang",
+      "subtitle": "Blick vom Rheinpark-Hang auf Nordeingang, Fassadentreppe & Brücke",
+      "fov": 42.0,
+      "position": [
+        44.0,
+        15.0,
+        -60.0
+      ],
+      "target": [
+        -18.0,
+        6.2,
+        -10.0
+      ],
+      "direction": [
+        -0.7737,
+        -0.1098,
+        0.624
+      ],
+      "baseRender": "base-renders/k3-rheinpark.png",
+      "legacyRender": "render-07.webp",
+      "renderLabel": "Nördlicher Eingang & Dach-Fassadentreppe (NNO → SSW)",
+      "finalRender": "base-renders/k3-final.jpg"
+    },
+    {
+      "id": "k4",
+      "code": "K4",
+      "kind": "exterior",
+      "label": "Westpromenade & Kultushafen",
+      "subtitle": "Blick von der Rheinseite entlang der Westpavillons ins Hafenbecken",
+      "fov": 36.0,
+      "position": [
+        -130.0,
+        22.0,
+        -18.0
+      ],
+      "target": [
+        -6.0,
+        5.0,
+        2.0
+      ],
+      "direction": [
+        0.9783,
+        -0.1341,
+        0.1578
+      ],
+      "baseRender": "base-renders/k4-westpromenade.png",
+      "legacyRender": "render-08.webp",
+      "renderLabel": "Westlicher Außenbereich — Rheinseite & Kultushafen (WNW → OSO)",
+      "finalRender": "base-renders/k4-final.jpg"
+    },
+    {
+      "id": "i1",
+      "code": "I1",
+      "kind": "interior",
+      "label": "Foyer & Erschließungskern (E0)",
+      "subtitle": "Innenraum Ebene 0 — Standortmodell, Treppe & Aufzugskern",
+      "fov": 45.0,
+      "position": [
+        -8.0,
+        2.2,
+        5.4
+      ],
+      "target": [
+        -16.0,
+        4.2,
+        -16.6
+      ],
+      "direction": [
+        -0.3405,
+        0.0851,
+        -0.9364
+      ],
+      "baseRender": null,
+      "legacyRender": "render-05.webp",
+      "renderLabel": "Foyer / Verteiler (Ebene 0, Standortmodell & Kern)"
+    },
+    {
+      "id": "i2",
+      "code": "I2",
+      "kind": "interior",
+      "label": "Kultus-Bar & Panorama-Forum (E2)",
+      "subtitle": "Innenraum Brückengeschoss Ebene 2 Richtung Süd-Auskragung",
+      "fov": 45.0,
+      "position": [
+        -10.5,
+        8.6,
+        -10.6
+      ],
+      "target": [
+        -15.5,
+        8.2,
+        25.4
+      ],
+      "direction": [
+        -0.1376,
+        -0.011,
+        0.9904
+      ],
+      "baseRender": null,
+      "legacyRender": "render-06.webp",
+      "renderLabel": "Kultus-Bar / Gastro-Zone & Panorama-Forum (Ebene 2)"
+    }
+  ]
+}

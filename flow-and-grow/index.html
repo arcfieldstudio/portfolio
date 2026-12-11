@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flow &amp; Grow — festival supply system · Arcfield Studio</title>
+  <meta name="description" content="Flow & Grow: temporärer Festivalstore für Rock am Ring. Zwei Besucherwege, eine Containerachse und ein stützenfreies Hauptschiff aus Stahl — interaktives 3D-Modell, Lageplan, Renderings und Pläne.">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://portfolio.arcfield.studio/flow-and-grow/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Flow &amp; Grow — festival supply system · Rock am Ring">
+  <meta property="og:description" content="Temporärer Festivalstore für Rock am Ring: FLOW und GROW, Containerachse, MERO-Raumfachwerk auf zwölf Baumstützen. Interaktives 3D-Modell, Renderings und Pläne.">
+  <meta property="og:image" content="https://portfolio.arcfield.studio/flow-and-grow/assets/hero.webp">
+  <link rel="preload" href="../ceu-2147/assets/fonts/inter-var-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="flow-and-grow.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../ceu-2147/vendor/three/three.module.min.js"
+      }
+    }
+  </script>
+<style>
+/* Arcfield-Leiste wie Normwerk */
+.nw-af-strip{position:relative;z-index:30;display:flex;flex:none;align-items:center;gap:28px;height:44px;padding:0 16px;color:#ECECE6;background:#0F0F10;border-bottom:1px solid rgba(255,255,255,.16)}
+.nw-af-brand{display:flex;flex:0 0 auto;align-items:center;gap:9px;color:#ECECE6;text-decoration:none}
+.nw-af-brand img{display:block;width:22px;height:22px;filter:invert(1)}
+.nw-af-brand-text{display:flex;flex-direction:column;font-size:10px;font-weight:700;line-height:1.08;letter-spacing:.24em}
+.nw-af-nav{display:flex;align-items:center;min-width:0;gap:20px}
+.nw-af-nav a{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:#9A978D;text-decoration:none}
+.nw-af-nav a:hover,.nw-af-nav a[aria-current="page"]{color:#ECECE6}
+.nw-af-crumb{flex:0 0 auto;margin-left:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:#ECECE6}
+@media(max-width:760px){.nw-af-strip{gap:14px;padding:0 12px}.nw-af-nav{gap:14px}.nw-hide-s{display:none}}
+.nw-af-strip{position:fixed;top:0;left:0;right:0;z-index:90}
+body{padding-top:calc(var(--topbar-h) + 44px)}
+.fg-topbar{top:44px}
+html{scroll-padding-top:calc(var(--topbar-h) + 60px)}
+</style>
+<style>/* Arcfield-Leiste: Suche + Sprache */
+.nw-af-tools{margin-left:auto;display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.nw-af-search{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid rgba(255,255,255,.22);border-radius:6px;background:transparent;color:#ECECE6;cursor:pointer;padding:0;text-decoration:none}
+.nw-af-search:hover{border-color:rgba(255,255,255,.55)}
+.nw-af-search svg{width:14px;height:14px}
+.nw-af-lang{height:28px;background:#0F0F10;color:#ECECE6;border:1px solid rgba(255,255,255,.22);border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.06em;padding:0 4px;cursor:pointer;max-width:118px}
+</style>
+<style>/* Arcfield-Leiste: einheitliche Maße */
+.nw-af-strip{box-sizing:border-box;font-size:10px;line-height:1.2}
+.nw-af-brand-text{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+</style><meta name="robots" content="noindex, nofollow">
+</head>
+<body id="top">
+  <a class="skip-link" href="#modell">Zum 3D-Modell springen</a>
+<div class="nw-af-strip">
+<a class="nw-af-brand" href="https://arcfield.studio/"><img src="https://arcfield.studio/assets/arcfield-logo.svg" width="22" height="22" alt="" aria-hidden="true"><span class="nw-af-brand-text"><span>ARC</span><span>PORTFOLIO</span></span></a>
+<nav class="nw-af-nav" aria-label="Main navigation"><a href="https://arcfield.studio/">Overview</a><a href="https://normwerk.arcfield.studio/" class="nw-hide-s">Tools</a><a href="https://portfolio.arcfield.studio/" aria-current="page">Projects</a><a href="https://horizons.arcfield.studio/" class="nw-hide-s">Horizons</a></nav>
+<span class="nw-af-tools"><a class="nw-af-search" href="https://portfolio.arcfield.studio/#work-ledger" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></a><select class="nw-af-lang" aria-label="Choose language"><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="hi">हिन्दी</option><option value="zh">中文</option><option value="ja">日本語</option></select></span>
+</div>
+
+  <!-- ==================== FIXED SWISS-EDITORIAL TOP BAR =================== -->
+  <header class="fg-topbar">
+    <div class="wrap fg-topbar__inner">
+      <a class="topbar-back" href="../index.html" aria-label="Zurück zum Architektur-Portfolio">
+        <span class="topbar-mark" aria-hidden="true">AF</span>
+        <span>← Portfolio</span>
+      </a>
+
+      <!-- Minimalistischer Projekt-Switcher (konsistent mit  / CEU 2147) -->
+      <div class="project-switcher">
+        <button class="switcher-trigger" id="project-switcher-btn" type="button" aria-expanded="false" aria-controls="project-switcher-menu">
+          <span class="switcher-dot" aria-hidden="true"></span>
+          <span>02 / 05 · Flow &amp; Grow<span class="hide-xs"></span></span>
+          <span class="switcher-caret" aria-hidden="true">▾</span>
+        </button>
+        <ul class="switcher-menu" id="project-switcher-menu" hidden>
+          <li class="switcher-menu__head">portfolio.arcfield.studio · Arbeiten</li>
+          <li><a href="../index.html"><span>Übersicht · Portfolio</span><span class="switcher-menu__idx">Index</span></a></li>
+          <li><a href="../ew2/"><span>Über dem Strom</span><span class="switcher-menu__idx">01 · 3D</span></a></li>
+          <li><a href="index.html" aria-current="page"><span>Flow &amp; Grow</span><span class="switcher-menu__idx">02 · 3D</span></a></li>
+          <li><a href="../index.html?work=xenia"><span>Xenia · Campus am See</span><span class="switcher-menu__idx">03</span></a></li>
+          <li><a href="../index.html?work=riftgarden"><span>Riftgarden</span><span class="switcher-menu__idx">04</span></a></li>
+          <li><a href="../ceu-2147/"><span>Habitat 7 / CEU 2147</span><span class="switcher-menu__idx">05 · 3D</span></a></li>
+        </ul>
+      </div>
+
+      <nav class="topbar-nav" aria-label="Kapitelnavigation">
+        <a href="#modell">3D-Modell</a>
+        <a href="#konzept">Konzept</a>
+        <a href="#lageplan">Lageplan</a>
+        <a href="#konstruktion">Konstruktion</a>
+        <a href="#renderings">Renderings</a>
+        <a href="#plaene">Pläne</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ==================== HERO & PROJEKTKENNDATEN ======================== -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Flow &amp; Grow · Festivalstore</p>
+            <h1>Flow &amp; Grow</h1>
+            <p class="hero-sub">festival supply system</p>
+            <p class="hero-lede">
+              Temporärer Festivalstore für Rock am Ring. Zwei Besucherwege, eine zentrale Containerachse und ein stützenfreies Hauptschiff aus Stahl.
+            </p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="#modell">Interaktives 3D-Modell ↓</a>
+              <a class="btn-ghost" href="#plaene">Planblätter</a>
+            </div>
+          </div>
+
+          <dl class="hero-specs" aria-label="Projektkenndaten">
+            <div class="spec-item">
+              <dt>Typ</dt>
+              <dd>Temporärer Festivalstore</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Standort</dt>
+              <dd>Rock am Ring</dd>
+              <span class="spec-meta">Nürburgring · Festival Area</span>
+            </div>
+            <div class="spec-item">
+              <dt>Tragstruktur</dt>
+              <dd>12 Baumstützen</dd>
+              <span class="spec-meta">MERO-Raumfachwerk · 1,76 m</span>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="plate-card hero-media">
+          <button type="button" class="plate-zoom" data-lightbox-src="assets/hero.webp" data-lightbox-cap="Außenperspektive, Längsseite">
+            <img src="assets/hero.webp" alt="Außenperspektive des temporären Festivalstores Flow &amp; Grow von der Längsseite" width="2000" height="1103" fetchpriority="high" decoding="async">
+            <span class="zoom-badge">Zoom ↗</span>
+          </button>
+          <figcaption class="plate-cap">
+            <span>Außenperspektive, Längsseite</span>
+            <span class="wb-mono">Rock am Ring</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ==================== 01 · INTERAKTIVES 3D-MODELL =================== -->
+    <section id="modell" class="studio-section" aria-labelledby="modell-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow">01 · Interaktives Architekturmodell</span>
+            <h2 id="modell-title">Das Modell</h2>
+          </div>
+          <p class="sec-sub">
+            Orbit- und zoombares 3D-Modell des temporären Festivalstores: Containerachse, Baumstützen und MERO-Raumfachwerk.
+          </p>
+        </div>
+
+        <div class="studio-toolbar" role="toolbar" aria-label="Modellansicht">
+          <div class="toolbar-group" role="group" aria-label="Ansicht steuern">
+            <span class="toolbar-label">Ansicht</span>
+            <button type="button" class="pill-btn" id="rotateBtn" aria-pressed="false">Rotation</button>
+            <button type="button" class="pill-btn" id="resetBtn" title="Kamera auf die Ausgangsansicht zurücksetzen">Reset</button>
+          </div>
+        </div>
+
+        <div class="viewer-stage" id="viewer">
+          <img class="viewer-poster" id="viewer-poster" src="assets/hero.webp" alt="" width="2000" height="1103" fetchpriority="high" decoding="async">
+          <canvas id="model-canvas" aria-label="Interaktives 3D-Modell Flow &amp; Grow, temporärer Festivalstore für Rock am Ring"></canvas>
+
+          <div class="viewer-loader" id="viewer-loader" aria-live="polite">
+            <span class="loader-dot" aria-hidden="true"></span>
+            <span id="viewer-loader-text">3D-Modell wird geladen …</span>
+          </div>
+
+          <span class="viewer-hint" aria-hidden="true">Ziehen zum Drehen · Scrollen zum Zoomen</span>
+
+          <p class="viewer-note" id="viewer-note" hidden>
+            Das 3D-Modell konnte hier nicht geladen werden. Bitte über einen lokalen HTTP-Server oder portfolio.arcfield.studio/flow-and-grow/ öffnen. Renderings und Pläne unten zeigen das gesamte Projekt.
+          </p>
+        </div>
+
+        <p class="model-footnote">
+          Quelle: Arbeitsmodell Flow &amp; Grow · Draco-komprimiertes glTF 2.0. Die Außenperspektive oben steht als Poster, bis das Modell geladen ist.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 02 · AUFGABE & KONZEPT ======================== -->
+    <section id="konzept" class="editorial-section editorial-section--pure">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow">02 · Aufgabe &amp; Konzept</span>
+            <h2>Zwei Wege, eine Achse</h2>
+          </div>
+          <p class="sec-sub">
+            Die Anstehzone wird Teil des Gebäudes. Besucher wählen zwischen FLOW und GROW; beide Wege führen in den gemeinsamen Hauptstore.
+          </p>
+        </div>
+
+        <div class="editorial-two-col">
+          <div class="prose-blocks">
+            <article class="prose-block">
+              <h3>Aufgabe</h3>
+              <p>
+                Die Aufgabe verlangte einen temporären Pop-Up-Store für ein selbst gewähltes Festival. Der Entwurf nutzt den Plan von Rock am Ring am Nürburgring. Reversible Bauweise und lösbare Verbindungen waren Pflicht. Massivbau und Membranen waren ausgeschlossen.
+              </p>
+            </article>
+
+            <article class="prose-block">
+              <h3>Konzept</h3>
+              <p>
+                Die Anstehzone wird Teil des Gebäudes. Besucher wählen zwischen FLOW und GROW. FLOW ist auf schnelle Ausgabe ausgelegt. GROW bietet Tee, Elektrolytgetränke und pflanzliche Speisen. Beide Wege führen in den gemeinsamen Hauptstore. Eine Achse aus Seecontainern versorgt beide Seiten.
+              </p>
+            </article>
+          </div>
+
+          <div class="aside-stack">
+            <figure class="plate-card">
+              <button type="button" class="plate-zoom" data-lightbox-src="assets/pikto.webp" data-lightbox-cap="Piktogramm Flow &amp; Grow — FLOW und GROW">
+                <img src="assets/pikto.webp" alt="Piktogramm des Konzepts Flow &amp; Grow mit den beiden Besucherwegen FLOW und GROW" width="1400" height="788" loading="lazy" decoding="async">
+                <span class="zoom-badge">Zoom ↗</span>
+              </button>
+              <figcaption class="plate-cap">
+                <span>Piktogramm — FLOW / GROW</span>
+                <span class="wb-mono">Konzept</span>
+              </figcaption>
+            </figure>
+
+            <table class="datum-table" aria-label="Raumprogramm und Raster">
+              <thead>
+                <tr>
+                  <th>Bereich</th>
+                  <th>Fläche / Maß</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Verkauf</td><td>1.240 m²</td></tr>
+                <tr><td>Lager</td><td>292 m²</td></tr>
+                <tr><td>Kühllager</td><td>282 m²</td></tr>
+                <tr><td>Büro</td><td>75 m²</td></tr>
+                <tr><td>Pfostenraster</td><td>2,50 m</td></tr>
+                <tr class="is-accent"><td>Baumstützen</td><td>12 Stück</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03 · LAGEPLAN ================================= -->
+    <section id="lageplan" class="editorial-section">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow">03 · Lageplan</span>
+            <h2>Setzung auf dem Festivalgelände</h2>
+          </div>
+          <p class="sec-sub">
+            Der Store steht ballastiert auf Bestandsasphalt der Festival Area von Rock am Ring. Der Lageplan wird als Vorschau gezeigt — volle Auflösung auf Anfrage an <a href="mailto:hello@arcfield.studio">hello@arcfield.studio</a>.
+          </p>
+        </div>
+
+        <figure class="plate-card">
+          <button type="button" class="plate-zoom" data-lightbox-src="assets/lageplan.jpg" data-lightbox-cap="Lageplan 1:500 — Rock am Ring Festival Area (Ausschnitt Planblatt 1)">
+            <img src="assets/lageplan.jpg" alt="Lageplan 1:500 des Festivalstores Flow &amp; Grow auf der Festival Area von Rock am Ring" width="1000" height="686" loading="lazy" decoding="async">
+            <span class="zoom-badge">Zoom ↗</span>
+          </button>
+          <figcaption class="plate-cap">
+            <span>Lageplan 1:500 — Rock am Ring Festival Area (Ausschnitt Planblatt 1)</span>
+            <span class="wb-mono">M 1:500</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ==================== 04 · KONSTRUKTION & RÜCKBAU ================== -->
+    <section id="konstruktion" class="editorial-section editorial-section--pure">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow">04 · Konstruktion &amp; Rückbau</span>
+            <h2>Raumfachwerk auf Baumstützen</h2>
+          </div>
+          <p class="sec-sub">
+            Ein MERO-Raumfachwerk spannt die Halle; zwölf Baumstützen tragen es und lassen das Hauptschiff stützenfrei.
+          </p>
+        </div>
+
+        <div class="editorial-two-col">
+          <div class="prose-blocks">
+            <article class="prose-block">
+              <h3>Konstruktion</h3>
+              <p>
+                Ein MERO-Raumfachwerk spannt die Halle. Zwölf Baumstützen tragen das Fachwerk. Vorgehängtes Streckmetall verschattet die Fassade. Dahinter filtern aerogelgefüllte Polycarbonatplatten das Licht. Der Obergaden führt warme Luft ab. Hopfen an Stützen und Fachwerk spendet zusätzlich Schatten.
+              </p>
+            </article>
+
+            <article class="prose-block">
+              <h3>Rückbau</h3>
+              <p>
+                Das System ist ballastiert und trocken gefügt. Es steht auf Bestandsasphalt und kann demontiert, transportiert und wieder errichtet werden.
+              </p>
+            </article>
+          </div>
+
+          <div class="aside-stack">
+            <ul class="fact-list" aria-label="Konstruktionsfakten">
+              <li><span>Raumfachwerk</span><span>MERO · 1,76 m</span></li>
+              <li><span>Baumstützen Hauptschiff</span><span>D 30 cm</span></li>
+              <li><span>Baumstützen Seitenschiffe</span><span>D 20 cm</span></li>
+              <li><span>Fassade</span><span>Streckmetall + Polycarbonat / Aerogel · U 0,6</span></li>
+              <li><span>Dach</span><span>Sandwich 120 mm · U 0,18</span></li>
+              <li><span>Gründung</span><span>Ballastiert · Stelzlager + Holzbodenrost</span></li>
+              <li><span>Belüftung</span><span>Obergaden</span></li>
+              <li><span>Begrünung</span><span>Hopfen an Stützen und Fachwerk</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05 · RENDERINGS =============================== -->
+    <section id="renderings" class="editorial-section">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow">05 · Visualisierungen (Endabgabe)</span>
+            <h2>Außenperspektive &amp; Innenraum</h2>
+          </div>
+          <p class="sec-sub">
+            Zwei Perspektiven der Endabgabe: die Längsseite von außen und die begrünte Halle von innen.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="plate-card">
+            <button type="button" class="plate-zoom" data-lightbox-src="assets/hero.webp" data-lightbox-cap="Außenperspektive, Längsseite">
+              <img src="assets/hero.webp" alt="Außenperspektive des Festivalstores Flow &amp; Grow von der Längsseite" width="2000" height="1103" loading="lazy" decoding="async">
+              <span class="zoom-badge">Zoom ↗</span>
+            </button>
+            <figcaption class="plate-cap"><span>Außenperspektive, Längsseite</span></figcaption>
+          </figure>
+          <figure class="plate-card">
+            <button type="button" class="plate-zoom" data-lightbox-src="assets/render.webp" data-lightbox-cap="Innenperspektive mit Baumstützen und begrüntem Raumfachwerk">
+              <img src="assets/render.webp" alt="Innenperspektive mit Baumstützen und begrüntem Raumfachwerk" width="1600" height="1600" loading="lazy" decoding="async">
+              <span class="zoom-badge">Zoom ↗</span>
+            </button>
+            <figcaption class="plate-cap"><span>Innenperspektive mit Baumstützen und begrüntem Raumfachwerk</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 06 · PRÄSENTATIONSPLÄNE ======================= -->
+    <section id="plaene" class="editorial-section editorial-section--pure">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow">06 · Planblätter (Endabgabe)</span>
+            <h2>Sechs Planblätter</h2>
+          </div>
+          <p class="sec-sub">
+            Konzept und Lageplan, Grundriss und Ansichten in 1:100, Schnitte, Detailzeichnungen 1:20 und Konstruktionsdetails. Die Blätter werden als Vorschau gezeigt — volle Auflösung auf Anfrage an <a href="mailto:hello@arcfield.studio">hello@arcfield.studio</a>.
+          </p>
+        </div>
+
+        <div class="plans-grid">
+          <figure class="plate-card">
+            <button type="button" class="plate-zoom" data-lightbox-src="assets/plans/plan-01.webp" data-lightbox-cap="Blatt 01 · Konzept, Lageplan und Raumaufteilung">
+              <img src="assets/plans/plan-01.webp" alt="Planblatt 1 mit Konzept, Lageplan und Raumaufteilung" width="1000" height="1414" loading="lazy" decoding="async">
+              <span class="zoom-badge">Zoom ↗</span>
+            </button>
+            <figcaption class="plate-cap"><span>Blatt 01 · Konzept, Lageplan &amp; Raumaufteilung</span><span class="wb-mono">1:500 Lageplan</span></figcaption>
+          </figure>
+          <figure class="plate-card">
+            <button type="button" class="plate-zoom" data-lightbox-src="assets/plans/plan-02.webp" data-lightbox-cap="Blatt 02 · Grundriss 1:100">
+              <img src="assets/plans/plan-02.webp" alt="Planblatt 2 mit Grundriss 1:100" width="1000" height="1414" loading="lazy" decoding="async">
+              <span class="zoom-badge">Zoom ↗</span>
+            </button>
+            <figcaption class="plate-cap"><span>Blatt 02 · Grundriss</span><span class="wb-mono">M 1:100</span></figcaption>
+          </figure>
+          <figure class="plate-card">
+            <button type="button" class="plate-zoom" data-lightbox-src="assets/plans/plan-03.webp" data-lightbox-cap="Blatt 03 · Ansichten 1:100">
+              <img src="assets/plans/plan-03.webp" alt="Planblatt 3 mit Ansichten 1:100" width="1000" height="1414" loading="lazy" decoding="async">
+              <span class="zoom-badge">Zoom ↗</span>
+            </button>
+            <figcaption class="plate-cap"><span>Blatt 03 · Ansichten</span><span class="wb-mono">M 1:100</span></figcaption>
+          </figure>
+          <figure class="plate-card">
+            <button type="button" class="plate-zoom" data-lightbox-src="assets/plans/plan-04.webp" data-lightbox-cap="Blatt 04 · Schnitte 1:100">
+              <img src="assets/plans/plan-04.webp" alt="Planblatt 4 mit Schnitten 1:100" width="1000" height="1414" loading="lazy" decoding="async">
+              <span class="zoom-badge">Zoom ↗</span>
+            </button>
+            <figcaption class="plate-cap"><span>Blatt 04 · Schnitte</span><span class="wb-mono">M 1:100</span></figcaption>
+          </figure>
+          <figure class="plate-card">
+            <button type="button" class="plate-zoom" data-lightbox-src="assets/plans/plan-05.webp" data-lightbox-cap="Blatt 05 · Detail Grundriss und Schnitt C-C 1:20">
+              <img src="assets/plans/plan-05.webp" alt="Planblatt 5 mit Detail Grundriss und Schnitt C-C 1:20" width="1000" height="1414" loading="lazy" decoding="async">
+              <span class="zoom-badge">Zoom ↗</span>
+            </button>
+            <figcaption class="plate-cap"><span>Blatt 05 · Detail Grundriss &amp; Schnitt C-C</span><span class="wb-mono">M 1:20</span></figcaption>
+          </figure>
+          <figure class="plate-card">
+            <button type="button" class="plate-zoom" data-lightbox-src="assets/plans/plan-06.webp" data-lightbox-cap="Blatt 06 · Konstruktionsdetails (Vertikal- und Horizontalschnitt, Fußpunkte, MERO-Knoten)">
+              <img src="assets/plans/plan-06.webp" alt="Planblatt 6 mit Konstruktionsdetails zu Vertikal- und Horizontalschnitt, Fußpunkten und MERO-Knoten" width="1000" height="1414" loading="lazy" decoding="async">
+              <span class="zoom-badge">Zoom ↗</span>
+            </button>
+            <figcaption class="plate-cap"><span>Blatt 06 · Konstruktionsdetails</span><span class="wb-mono">Schnitte · Knoten</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROJEKT-PAGER (VORHER / NÄCHSTES) ============== -->
+    <nav class="pager" aria-label="Vorheriges und nächstes Projekt">
+      <a href="../ew2/">
+        <span class="pager-code">← 01 · Vorheriges Projekt · Über dem Strom</span>
+        <span class="pager-name">Über dem Strom</span>
+      </a>
+      <a href="../ceu-2147/">
+        <span class="pager-code">05 · Nächstes Projekt · CEU 2147 →</span>
+        <span class="pager-name">Habitat 7 / CEU 2147</span>
+      </a>
+    </nav>
+
+    <!-- ==================== SWISS COLOPHON FOOTER ========================= -->
+    <footer class="colophon">
+      <div class="wrap">
+        <div class="colophon-grid">
+          <div class="colophon-col">
+            <h3>Projekt &amp; Modul</h3>
+            <p><strong>Flow &amp; Grow</strong></p>
+          </div>
+          <div class="colophon-col">
+            <h3>Werkzeugkette</h3>
+            <p>ArchiCAD · Twinmotion · Affinity Layout<br>Draco glTF · Three.js<br>Zero-CDN · lokale Web-Assets</p>
+          </div>
+          <div class="colophon-col">
+            <h3>Portfolio-Ökosystem</h3>
+            <ul>
+              <li><a href="../index.html">portfolio.arcfield.studio →</a></li>
+              <li><a href="../ew2/">Über dem Strom →</a></li>
+              <li><a href="../ceu-2147/">CEU 2147 — Core Extractor Unit →</a></li>
+              <li><a href="https://arcfield.studio/" target="_blank" rel="noopener">arcfield.studio →</a></li>
+            </ul>
+          </div>
+          <div class="colophon-col">
+            <h3>Kontakt &amp; Rechtliches</h3>
+            <ul>
+              <li><a href="mailto:hello@arcfield.studio">hello@arcfield.studio</a></li>
+              <li><a href="../privacy.html">Datenschutz</a></li>
+              <li><a href="../impressum.html">Impressum</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="colophon-bottom">
+          <span>© 2026 Arcfield Studio</span>
+          <span>Rock am Ring · Zero-CDN</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== ZOOM & PAN LIGHTBOX ============================= -->
+  <div class="poster-lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bild- und Planansicht" hidden>
+    <div class="lightbox-bar">
+      <span class="lightbox-caption" id="lightboxCap"></span>
+      <div class="lightbox-actions">
+        <div class="lightbox-group" role="group" aria-label="Zoom-Stufe">
+          <button class="lightbox-btn" type="button" data-lb-zoom="1" aria-pressed="true">100%</button>
+          <button class="lightbox-btn" type="button" data-lb-zoom="1.75" aria-pressed="false">175%</button>
+          <button class="lightbox-btn" type="button" data-lb-zoom="2.5" aria-pressed="false">250%</button>
+        </div>
+        <button class="lightbox-btn" id="lightboxClose" type="button">× Schließen (ESC)</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightboxStage">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="">
+      <span class="lightbox-hint">Mausrad / Doppelklick zum Zoomen · Ziehen zum Verschieben</span>
+    </div>
+  </div>
+
+  <script type="module" src="flow-and-grow.js"></script>
+<script>(function(){var K="arcfield-language",A="arcfield-alpha-language",L=["en","de","fr","es","hi","zh","ja"];function g(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}var q=new URLSearchParams(location.search).get("lang");var cur=L.indexOf(q)>-1?q:(L.indexOf(g(K))>-1?g(K):(L.indexOf(g(A))>-1?g(A):"en"));var sel=document.querySelector(".nw-af-lang");if(sel){sel.value=cur;sel.addEventListener("change",function(){var v=sel.value;s(K,v);s(A,v);var p=new URLSearchParams(location.search);p.set("lang",v);location.search=p.toString();});}})();</script></body>
+</html>
+
+

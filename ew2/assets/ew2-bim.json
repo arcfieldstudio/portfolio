@@ -1,0 +1,409 @@
+{
+  "project": "EW2 — Über dem Strom · Kultushafen Duisburg",
+  "module": "EW2",
+  "units": "m",
+  "georef": {
+    "lat": 51.407605,
+    "lon": 6.747008,
+    "epsg25832": [
+      343306.564,
+      5697562.179
+    ],
+    "z0NhnM": 24.65,
+    "northAligned": true,
+    "contextRadiusM": 1285,
+    "lod2Buildings": 3516,
+    "note": "Eingenordet auf OpenGeodata.NRW DGM1 + LoD2 (EPSG:25832, 2,57 km Durchmesser inkl. Rheinhausen, Hochfeld & Wanheimerort); +X=Ost, +Y=Hoch, -Z=Nord."
+  },
+  "dimensions": {
+    "bridgeLengthM": 84.2,
+    "bridgeWidthM": 13.7,
+    "maxCantileverRhineM": 6.0,
+    "clearHeightDockPiazzaM": 6.5,
+    "maxHeightM": 14.3
+  },
+  "levels": [
+    {
+      "id": "mw",
+      "label": "MW Rhein / Kultushafen",
+      "elevationM": -3.1,
+      "nhnM": 21.55
+    },
+    {
+      "id": "e0",
+      "label": "Ebene 0 · Ankunft, Info IGA & Mobility Hub",
+      "elevationM": 0.0,
+      "nhnM": 24.65,
+      "nrfM2": 1700
+    },
+    {
+      "id": "e1",
+      "label": "Ebene 1 · Forum Duisburg & Stadtgalerie",
+      "elevationM": 2.9,
+      "nhnM": 27.55,
+      "nrfM2": 988
+    },
+    {
+      "id": "hq",
+      "label": "HQextrem (Hochwassermarke)",
+      "elevationM": 5.85,
+      "nhnM": 30.5
+    },
+    {
+      "id": "e2",
+      "label": "Ebene 2 · Brückengeschoss, Gastro & Panorama-Forum",
+      "elevationM": 6.8,
+      "nhnM": 31.45,
+      "nrfM2": 1030
+    },
+    {
+      "id": "e3",
+      "label": "Ebene 3 · Activated Rooftop (Sky-Pavillons & Botanic-Trails)",
+      "elevationM": 11.1,
+      "nhnM": 35.75,
+      "nrfM2": 1025
+    }
+  ],
+  "rooms": {
+    "ebene0": [
+      {
+        "name": "Info IGA",
+        "areaM2": 400
+      },
+      {
+        "name": "Mobility Hub",
+        "areaM2": 300
+      },
+      {
+        "name": "Foyer / Verteiler",
+        "areaM2": 255
+      },
+      {
+        "name": "Dock-Piazza (überdacht)",
+        "areaM2": 200
+      },
+      {
+        "name": "Workshop & Repair",
+        "areaM2": 110
+      },
+      {
+        "name": "Sanitär (H / D)",
+        "areaM2": 110
+      },
+      {
+        "name": "Technik & Service",
+        "areaM2": 100
+      },
+      {
+        "name": "Südliche Piazza (Freiraum)",
+        "areaM2": 930
+      }
+    ],
+    "ebene1": [
+      {
+        "name": "Stadtgalerie-Piazza",
+        "areaM2": 380
+      },
+      {
+        "name": "Forum Duisburg",
+        "areaM2": 330
+      },
+      {
+        "name": "Foyer / Verteiler",
+        "areaM2": 278
+      },
+      {
+        "name": "Dock-Piazza Luftraum",
+        "areaM2": 278
+      }
+    ],
+    "ebene2": [
+      {
+        "name": "Gastro-Zone (ca. 90 P.) & Kultus-Bistro",
+        "areaM2": 220
+      },
+      {
+        "name": "Panorama-Forum",
+        "areaM2": 165
+      },
+      {
+        "name": "Staff-Hub",
+        "areaM2": 100
+      },
+      {
+        "name": "Küche",
+        "areaM2": 55
+      },
+      {
+        "name": "Sky-Lab",
+        "areaM2": 53
+      },
+      {
+        "name": "Kultus-Loggia",
+        "areaM2": 23
+      }
+    ],
+    "ebene3": [
+      {
+        "name": "Sky-Pavillons",
+        "areaM2": 520
+      },
+      {
+        "name": "Botanic-Trails",
+        "areaM2": 300
+      },
+      {
+        "name": "Roof-Piazza",
+        "areaM2": 120
+      },
+      {
+        "name": "Kultus-Belvedere",
+        "areaM2": 85
+      }
+    ]
+  },
+  "groups": [
+    {
+      "id": "00_Kontext_Duisburg",
+      "shortId": "kontext",
+      "label": "00 · Kontext Duisburg",
+      "summary": "DGM1 (R = 1.285 m / 2,57 km Ø), 3.516 Duisburg LoD2-Gebäude (Rheinhausen, Hochfeld, Wanheimerort), Hochfelder Eisenbahnbrücke, Vertex-AO",
+      "material": "Wettbewerbsmodell monochrom (Gips/Karton + Vertex-AO)",
+      "metricLabel": "R 1,29 km · 3.516 Geb.",
+      "meshName": "00_Kontext_Duisburg",
+      "vertices": 143985,
+      "faces": 161794,
+      "heightM": 80.1,
+      "zMinM": -22.0,
+      "zMaxM": 58.07
+    },
+    {
+      "id": "01_Rhein_Hafen",
+      "shortId": "rhein",
+      "label": "01 · Rhein & Hafen",
+      "summary": "Rheinkilometer 774,4 & Kultushafen-Becken auf Mittelwasser MW -3,10 m (21,55 m NHN)",
+      "material": "Wasserfläche Rhein & Kultushafen",
+      "metricLabel": "MW −3,10 m",
+      "meshName": "01_Rhein_Hafen",
+      "vertices": 361,
+      "faces": 360,
+      "heightM": 0.0,
+      "zMinM": -3.1,
+      "zMaxM": -3.1
+    },
+    {
+      "id": "02_Tragwerk",
+      "shortId": "tragwerk",
+      "label": "02 · Tragwerk",
+      "summary": "84,2 m Stahlriegel auf filigranen V-Stützen, Stahlträger & Stahlbetonkern",
+      "material": "Stahl (DB 701 / grau), Ortbeton, BSH",
+      "metricLabel": "84,2 m · V-Stützen",
+      "meshName": "02_Tragwerk",
+      "vertices": 10578,
+      "faces": 8726,
+      "heightM": 19.7,
+      "zMinM": -5.51,
+      "zMaxM": 14.22
+    },
+    {
+      "id": "03_Geschosse",
+      "shortId": "geschosse",
+      "label": "03 · Geschosse & Erschließung",
+      "summary": "Ebenen E0 (±0,00), E1 (+2,90), E2 (+6,80), Treppen, Dock-Piazza & Holzpromenaden",
+      "material": "Stahlbeton, Eiche, Kiefer/Holzdielen",
+      "metricLabel": "NRF ~3.718 m²",
+      "meshName": "03_Geschosse",
+      "vertices": 11004,
+      "faces": 6992,
+      "heightM": 15.0,
+      "zMinM": -3.92,
+      "zMaxM": 11.11
+    },
+    {
+      "id": "04_Fassade",
+      "shortId": "fassade",
+      "label": "04 · Fassade & Hülle",
+      "summary": "Lochblech-Sonnenschutz, Profilitglas, Pfosten-Riegel-Verglasung, Holzfassade & Geländer",
+      "material": "Lochblech, Profilitglas, Klarglas, Kiefer/Aluminium",
+      "metricLabel": "B 13,7 m · H 14,3 m",
+      "meshName": "04_Fassade",
+      "vertices": 46864,
+      "faces": 28474,
+      "heightM": 16.4,
+      "zMinM": -2.22,
+      "zMaxM": 14.17
+    },
+    {
+      "id": "05_Dach",
+      "shortId": "dach",
+      "label": "05 · Dachlandschaft (E3)",
+      "summary": "Begehbares Dach (+11,10 m): Sky-Pavillons (520 m²), Botanic-Trails (300 m²), Roof-Piazza & Gründächer",
+      "material": "Extensivbegrünung, Holzdielen, Glasdach, Stehfalz",
+      "metricLabel": "1.025 m² Dach",
+      "meshName": "05_Dach",
+      "vertices": 3310,
+      "faces": 1736,
+      "heightM": 10.6,
+      "zMinM": 3.71,
+      "zMaxM": 14.31
+    }
+  ],
+  "standpoints": [
+    {
+      "id": "k1",
+      "code": "K1",
+      "kind": "exterior",
+      "label": "Rheinseite & Pavillons",
+      "subtitle": "Südwest-Perspektive über dem Rhein Richtung Nordost",
+      "fov": 36.0,
+      "position": [
+        -120.0,
+        21.0,
+        72.0
+      ],
+      "target": [
+        -12.0,
+        5.5,
+        -8.0
+      ],
+      "direction": [
+        0.7983,
+        -0.1146,
+        -0.5913
+      ],
+      "baseRender": "base-renders/k1-rheinseite.png",
+      "legacyRender": "render-02.webp",
+      "renderLabel": "Perspektive von der Rheinseite (SW → NO)"
+    },
+    {
+      "id": "k2",
+      "code": "K2",
+      "kind": "exterior",
+      "label": "Ankunft & Mobility Hub",
+      "subtitle": "Südöstlicher Ankunftsplatz auf Augenhöhe Richtung Westnordwest",
+      "fov": 38.0,
+      "position": [
+        76.0,
+        8.0,
+        54.0
+      ],
+      "target": [
+        -10.0,
+        6.8,
+        -6.0
+      ],
+      "direction": [
+        -0.8201,
+        -0.0114,
+        -0.5721
+      ],
+      "baseRender": "base-renders/k2-ankunft.png",
+      "legacyRender": "render-03.webp",
+      "renderLabel": "Östlicher Außenbereich — Mobility Hub & Ankunft (SO → WNW)"
+    },
+    {
+      "id": "k3",
+      "code": "K3",
+      "kind": "exterior",
+      "label": "Rheinpark & Nordeingang",
+      "subtitle": "Blick vom Rheinpark-Hang auf Nordeingang, Fassadentreppe & Brücke",
+      "fov": 42.0,
+      "position": [
+        44.0,
+        15.0,
+        -60.0
+      ],
+      "target": [
+        -18.0,
+        6.2,
+        -10.0
+      ],
+      "direction": [
+        -0.7737,
+        -0.1098,
+        0.624
+      ],
+      "baseRender": "base-renders/k3-rheinpark.png",
+      "legacyRender": "render-07.webp",
+      "renderLabel": "Nördlicher Eingang & Dach-Fassadentreppe (NNO → SSW)"
+    },
+    {
+      "id": "k4",
+      "code": "K4",
+      "kind": "exterior",
+      "label": "Westpromenade & Kultushafen",
+      "subtitle": "Blick von der Rheinseite entlang der Westpavillons ins Hafenbecken",
+      "fov": 36.0,
+      "position": [
+        -130.0,
+        22.0,
+        -18.0
+      ],
+      "target": [
+        -6.0,
+        5.0,
+        2.0
+      ],
+      "direction": [
+        0.9783,
+        -0.1341,
+        0.1578
+      ],
+      "baseRender": "base-renders/k4-westpromenade.png",
+      "legacyRender": "render-08.webp",
+      "renderLabel": "Westlicher Außenbereich — Rheinseite & Kultushafen (WNW → OSO)"
+    },
+    {
+      "id": "i1",
+      "code": "I1",
+      "kind": "interior",
+      "label": "Foyer & Erschließungskern (E0)",
+      "subtitle": "Innenraum Ebene 0 — Standortmodell, Treppe & Aufzugskern",
+      "fov": 45.0,
+      "position": [
+        -8.0,
+        2.2,
+        5.4
+      ],
+      "target": [
+        -16.0,
+        4.2,
+        -16.6
+      ],
+      "direction": [
+        -0.3405,
+        0.0851,
+        -0.9364
+      ],
+      "baseRender": null,
+      "legacyRender": "render-05.webp",
+      "renderLabel": "Foyer / Verteiler (Ebene 0, Standortmodell & Kern)"
+    },
+    {
+      "id": "i2",
+      "code": "I2",
+      "kind": "interior",
+      "label": "Kultus-Bar & Panorama-Forum (E2)",
+      "subtitle": "Innenraum Brückengeschoss Ebene 2 Richtung Süd-Auskragung",
+      "fov": 45.0,
+      "position": [
+        -10.5,
+        8.6,
+        -10.6
+      ],
+      "target": [
+        -15.5,
+        8.2,
+        25.4
+      ],
+      "direction": [
+        -0.1376,
+        -0.011,
+        0.9904
+      ],
+      "baseRender": null,
+      "legacyRender": "render-06.webp",
+      "renderLabel": "Kultus-Bar / Gastro-Zone & Panorama-Forum (Ebene 2)"
+    }
+  ]
+}

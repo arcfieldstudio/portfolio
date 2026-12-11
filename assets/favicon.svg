@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Arcfield Studio — Arcfield</title>
+  <rect width="64" height="64" fill="#121315"/>
+  <path d="M16 52 L32 12 L48 52 M23.5 39 H40.5" stroke="#D96B27" stroke-width="7" fill="none" stroke-linecap="square"/>
+</svg>

@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CEU 2147 — Core Extractor Unit · Arcfield Studio</title>
+  <meta name="description" content="Core Extractor Unit (CEU 2147): Autonomous planetary survey and conversion unit for Habitat 7 (SPEC:DOMUS). Interactive 3D scrollytelling with 7 Rhino assemblies, live explosion and section cut.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="https://portfolio.arcfield.studio/ceu-2147/en.html">
+  <link rel="alternate" hreflang="de" href="https://portfolio.arcfield.studio/ceu-2147/">
+  <link rel="alternate" hreflang="en" href="https://portfolio.arcfield.studio/ceu-2147/en.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CEU 2147 — Core Extractor Unit">
+  <meta property="og:description" content="Interactive 3D showcase (7 Rhino assemblies, live explosion &amp; clipping section) for Habitat 7 — SPEC:DOMUS.">
+  <meta property="og:image" content="https://portfolio.arcfield.studio/ceu-2147/assets/ceu-3d-poster.webp">
+  <link rel="preload" href="assets/fonts/inter-var-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/ceu-3d-poster.webp" as="image">
+  <link rel="stylesheet" href="ceu-2147.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.min.js"
+      }
+    }
+  </script>
+<style>
+/* Arcfield-Leiste wie Normwerk */
+.nw-af-strip{position:relative;z-index:30;display:flex;flex:none;align-items:center;gap:28px;height:44px;padding:0 16px;color:#ECECE6;background:#0F0F10;border-bottom:1px solid rgba(255,255,255,.16)}
+.nw-af-brand{display:flex;flex:0 0 auto;align-items:center;gap:9px;color:#ECECE6;text-decoration:none}
+.nw-af-brand img{display:block;width:22px;height:22px;filter:invert(1)}
+.nw-af-brand-text{display:flex;flex-direction:column;font-size:10px;font-weight:700;line-height:1.08;letter-spacing:.24em}
+.nw-af-nav{display:flex;align-items:center;min-width:0;gap:20px}
+.nw-af-nav a{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:#9A978D;text-decoration:none}
+.nw-af-nav a:hover,.nw-af-nav a[aria-current="page"]{color:#ECECE6}
+.nw-af-crumb{flex:0 0 auto;margin-left:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:#ECECE6}
+@media(max-width:760px){.nw-af-strip{gap:14px;padding:0 12px}.nw-af-nav{gap:14px}.nw-hide-s{display:none}}
+.nw-af-strip{position:fixed;top:0;left:0;right:0;z-index:90}
+body{padding-top:44px}
+.ceu-topbar{top:44px}
+html{scroll-padding-top:116px}
+</style>
+<style>/* Arcfield-Leiste: Suche + Sprache */
+.nw-af-tools{margin-left:auto;display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.nw-af-search{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid rgba(255,255,255,.22);border-radius:6px;background:transparent;color:#ECECE6;cursor:pointer;padding:0;text-decoration:none}
+.nw-af-search:hover{border-color:rgba(255,255,255,.55)}
+.nw-af-search svg{width:14px;height:14px}
+.nw-af-lang{height:28px;background:#0F0F10;color:#ECECE6;border:1px solid rgba(255,255,255,.22);border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.06em;padding:0 4px;cursor:pointer;max-width:118px}
+</style>
+<script>try{var l=localStorage.getItem('arcfield-language')||localStorage.getItem('arcfield-alpha-language')||'';var q=new URLSearchParams(location.search).get('lang');if(q==='de'||l==='de'){location.replace('index.html'+location.hash);}}catch(e){}</script><style>/* Arcfield-Leiste: einheitliche Maße */
+.nw-af-strip{box-sizing:border-box;font-size:10px;line-height:1.2}
+.nw-af-brand-text{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+</style><meta name="robots" content="noindex, nofollow">
+</head>
+<body id="top">
+  <a class="skip-link" href="#act-1">Skip to content</a>
+<div class="nw-af-strip">
+<a class="nw-af-brand" href="https://arcfield.studio/"><img src="https://arcfield.studio/assets/arcfield-logo.svg" width="22" height="22" alt="" aria-hidden="true"><span class="nw-af-brand-text"><span>ARC</span><span>PORTFOLIO</span></span></a>
+<nav class="nw-af-nav" aria-label="Main navigation"><a href="https://arcfield.studio/">Overview</a><a href="https://normwerk.arcfield.studio/" class="nw-hide-s">Tools</a><a href="https://portfolio.arcfield.studio/" aria-current="page">Projects</a><a href="https://horizons.arcfield.studio/" class="nw-hide-s">Horizons</a></nav>
+<span class="nw-af-tools"><a class="nw-af-search" href="https://portfolio.arcfield.studio/#work-ledger" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></a><select class="nw-af-lang" aria-label="Choose language"><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="hi">हिन्दी</option><option value="zh">中文</option><option value="ja">日本語</option></select></span>
+</div>
+
+  <!-- ==================== LAYER 0: PERSISTENT FULLSCREEN 3D STAGE ========= -->
+  <div class="webgl-stage" id="webgl-stage" aria-hidden="true">
+    <img class="webgl-poster" src="assets/ceu-3d-poster.webp" alt="" width="1600" height="1000" fetchpriority="high">
+    <canvas class="webgl-canvas" id="webgl-canvas"></canvas>
+  </div>
+  <div class="webgl-loader" id="webgl-loader" aria-live="polite">
+    <span class="switcher-dot" aria-hidden="true"></span>
+    <span>Loading 3D CAD · 7 Assemblies …</span>
+  </div>
+
+  <!-- ==================== LAYER 1: 3D-PROJECTED 1PX CALLOUT PINS ========== -->
+  <div class="callout-layer" id="callout-layer" aria-hidden="true">
+    <svg class="callout-svg" id="callout-svg" preserveAspectRatio="none">
+      <polyline class="callout-line" id="line-shell" points="0,0"></polyline>
+      <circle class="callout-dot-outer" id="doto-shell" cx="-50" cy="-50" r="6"></circle>
+      <circle class="callout-dot-inner" id="doti-shell" cx="-50" cy="-50" r="2.2"></circle>
+
+      <polyline class="callout-line" id="line-core" points="0,0"></polyline>
+      <circle class="callout-dot-outer" id="doto-core" cx="-50" cy="-50" r="6"></circle>
+      <circle class="callout-dot-inner" id="doti-core" cx="-50" cy="-50" r="2.2"></circle>
+
+      <polyline class="callout-line" id="line-bayonet" points="0,0"></polyline>
+      <circle class="callout-dot-outer" id="doto-bayonet" cx="-50" cy="-50" r="6"></circle>
+      <circle class="callout-dot-inner" id="doti-bayonet" cx="-50" cy="-50" r="2.2"></circle>
+
+      <polyline class="callout-line" id="line-legs" points="0,0"></polyline>
+      <circle class="callout-dot-outer" id="doto-legs" cx="-50" cy="-50" r="6"></circle>
+      <circle class="callout-dot-inner" id="doti-legs" cx="-50" cy="-50" r="2.2"></circle>
+    </svg>
+
+    <div class="callout-pin" id="pin-shell">
+      <span class="callout-pin__kicker">Outer Shell · 4 Layers</span>
+      <span class="callout-pin__title">Regolith Geopolymer</span>
+    </div>
+    <div class="callout-pin" id="pin-core">
+      <span class="callout-pin__kicker">Central Buffer</span>
+      <span class="callout-pin__title">Energy Core · Light Signal</span>
+    </div>
+    <div class="callout-pin" id="pin-bayonet">
+      <span class="callout-pin__kicker">Joint · 38° Lock</span>
+      <span class="callout-pin__title">Bayonet Twist-Lock</span>
+    </div>
+    <div class="callout-pin" id="pin-legs">
+      <span class="callout-pin__kicker">Structure &gt; 1,000 °C</span>
+      <span class="callout-pin__title">GRX-810+ Chassis &amp; Legs</span>
+    </div>
+  </div>
+
+  <!-- ==================== LAYER 2: MINIMALIST TOP BAR ===================== -->
+  <header class="ceu-topbar">
+    <div class="wrap ceu-topbar__inner">
+      <a class="topbar-back" href="../en.html" aria-label="Back to Architecture Portfolio">
+        <span class="topbar-mark" aria-hidden="true">AF</span>
+        <span>← Portfolio</span>
+      </a>
+
+      <!-- Minimalist Project Switcher for portfolio.arcfield.studio -->
+      <div class="project-switcher">
+        <button class="switcher-trigger" id="project-switcher-btn" type="button" aria-expanded="false" aria-controls="project-switcher-menu">
+          <span class="switcher-dot" aria-hidden="true"></span>
+          <span>05 / 05 · CEU 2147</span>
+          <span class="switcher-caret" aria-hidden="true">▾</span>
+        </button>
+        <ul class="switcher-menu" id="project-switcher-menu" hidden>
+          <li class="switcher-menu__head">portfolio.arcfield.studio · Works</li>
+          <li><a href="../en.html"><span>Overview · Portfolio</span><span class="switcher-menu__idx">Index</span></a></li>
+          <li><a href="../en.html?work=ew2"><span>Über dem Strom</span><span class="switcher-menu__idx">01</span></a></li>
+          <li><a href="../en.html?work=k2"><span>Flow &amp; Grow</span><span class="switcher-menu__idx">02</span></a></li>
+          <li><a href="../en.html?work=xenia"><span>Xenia · Lakeside Campus</span><span class="switcher-menu__idx">03</span></a></li>
+          <li><a href="../en.html?work=riftgarden"><span>Riftgarden</span><span class="switcher-menu__idx">04</span></a></li>
+          <li><a href="en.html" aria-current="page"><span>Habitat 7 / CEU 2147</span><span class="switcher-menu__idx">05 · 3D</span></a></li>
+        </ul>
+      </div>
+
+      <div class="topbar-right">
+        <a class="topbar-poster-link" href="#plakat">Original Poster ↓</a>
+        <button class="inspect-pill" id="topbar-inspect-btn" type="button" data-inspect-open aria-pressed="false">
+          <span aria-hidden="true">◎</span>
+          <span>Free Inspect</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== VERTICAL TELEMETRY RAIL ========================= -->
+  <aside class="telemetry-rail" aria-label="Act navigation and live telemetry">
+    <div class="rail-acts">
+      <button class="rail-dot is-active" type="button" data-act-jump="1" aria-label="Act 01 Opening">01</button>
+      <button class="rail-dot" type="button" data-act-jump="2" aria-label="Act 02 Function Orbit">02</button>
+      <button class="rail-dot" type="button" data-act-jump="3" aria-label="Act 03 3D Explosion">03</button>
+      <button class="rail-dot" type="button" data-act-jump="4" aria-label="Act 04 Live Section">04</button>
+      <button class="rail-dot" type="button" data-act-jump="5" aria-label="Act 05 Free Inspector">05</button>
+    </div>
+    <div class="rail-track" aria-hidden="true">
+      <div class="rail-track__fill" id="rail-track-fill"></div>
+    </div>
+    <div class="rail-metrics">
+      <span id="rail-act">ACT 01 / 05</span>
+      <span id="rail-env">ASTEROID</span>
+      <span id="rail-expl">EXPL 00%</span>
+      <span id="rail-clip">CUT 00%</span>
+    </div>
+  </aside>
+
+  <!-- ==================== FREE-INSPECT HUD OVERLAY ======================== -->
+  <section class="inspect-hud" id="inspect-hud" aria-label="Free 3D Inspector Controls">
+    <div class="inspect-hud__group">
+      <div class="inspect-views" role="group" aria-label="Select 3D environment">
+        <button class="inspect-view-btn" type="button" data-inspect-env="asteroid" aria-pressed="true">Asteroid</button>
+        <button class="inspect-view-btn" type="button" data-inspect-env="mountain" aria-pressed="false">Mountains</button>
+        <button class="inspect-view-btn" type="button" data-inspect-env="studio" aria-pressed="false">Studio</button>
+      </div>
+      <div class="inspect-slider">
+        <label for="inspect-explode">Explode</label>
+        <input id="inspect-explode" type="range" min="0" max="100" value="0">
+        <output id="inspect-explode-out" for="inspect-explode">0%</output>
+      </div>
+      <div class="inspect-slider">
+        <label for="inspect-clip">Section</label>
+        <input id="inspect-clip" type="range" min="0" max="100" value="0">
+        <output id="inspect-clip-out" for="inspect-clip">0%</output>
+      </div>
+    </div>
+
+    <div class="inspect-hud__group">
+      <div class="inspect-views" role="group" aria-label="Camera presets">
+        <button class="inspect-view-btn" type="button" data-inspect-view="overall" data-inspect-reset="true" aria-pressed="true">Overall</button>
+        <button class="inspect-view-btn" type="button" data-inspect-view="bayonet" aria-pressed="false">Bayonet</button>
+        <button class="inspect-view-btn" type="button" data-inspect-view="underside" aria-pressed="false">Underside</button>
+        <button class="inspect-view-btn" type="button" data-inspect-view="section" aria-pressed="false">Section</button>
+      </div>
+      <button class="inspect-close" id="inspect-close-btn" type="button">× Return to Scroll</button>
+    </div>
+  </section>
+
+  <!-- ==================== LAYER 3: 5 SCROLLYTELLING ACTS ================== -->
+  <main id="main">
+    <div class="scrolly-stage" id="scrolly-stage">
+
+      <!-- ACT 1: OPENING -->
+      <section class="act act--opening" id="act-1" aria-labelledby="hero-title">
+        <div class="wrap">
+          <div class="opening-layout">
+            <div class="act-card">
+              <div class="opening-kicker">
+                <span class="opening-pulse" aria-hidden="true"></span>
+                <span>SPEC:DOMUS · HABITAT 7 · LAGRANGE L5 · 2147</span>
+              </div>
+
+              <h1 id="hero-title" class="display-title">
+                <span class="line-mask"><span>CEU 2147</span></span>
+                <span class="line-mask line-mask--delay"><span>Core Extractor</span></span>
+              </h1>
+
+              <p class="opening-sub">Autonomous Survey &amp; Conversion Unit · 1.90 m</p>
+
+              <p class="opening-question">“What do we build from, and what sustains us?”</p>
+
+              <p class="opening-lead">
+                Designed for Habitat 7, the Core Extractor Unit operates in swarms as a mobile fragment of orbital infrastructure — translating planetary terrain into raw matter, energy, and spatial data.
+              </p>
+
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:1.25rem;">
+                <a class="scroll-cue" href="#act-2">
+                  <span class="scroll-cue__bar" aria-hidden="true"></span>
+                  <span>Scroll for 3D choreography ↓</span>
+                </a>
+                <button class="inspect-pill" type="button" data-inspect-open aria-pressed="false">
+                  <span>Orbit 3D now ◎</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <dl class="opening-specs act-card">
+            <div><dt>Generation</dt><dd class="mono">3 (2147 Standard)</dd></div>
+            <div><dt>Fabrication</dt><dd>Additive Regolith Composite</dd></div>
+            <div><dt>Energy</dt><dd>Chemical + Electrothermal</dd></div>
+            <div><dt>Production</dt><dd>Orbital Foundries</dd></div>
+            <div><dt>Status</dt><dd class="mono">Production-ready · 7 Parts</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ACT 2: FUNCTION ORBIT (4 POSTER PHASES) -->
+      <section class="act act--phases" id="act-2" aria-label="Four operational phases">
+        <div class="wrap phase-beats">
+
+          <article class="phase-beat act-card">
+            <div class="phase-beat__head">
+              <div class="phase-beat__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 4v4M9 4v4M15 4v4M19 4v4M12 3v6"/>
+                  <path d="M3 13c3-2 6 2 9 0s6 2 9 0"/>
+                  <path d="M3 18c3-2 6 2 9 0s6 2 9 0"/>
+                  <circle cx="12" cy="15.5" r="2.2"/>
+                </svg>
+              </div>
+              <div>
+                <span class="phase-beat__num">Phase 01 · Subsurface</span>
+                <h2>Subsurface Scan</h2>
+              </div>
+            </div>
+            <p>Acoustic and microwave pulses probe subsurface density, moisture, and mineral inclusions, generating a 3D profile that exposes fault lines and concealed resource veins.</p>
+          </article>
+
+          <article class="phase-beat phase-beat--right act-card">
+            <div class="phase-beat__head">
+              <div class="phase-beat__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 5l5 5"/>
+                  <polygon points="14,7 19,10 18,16 12,18 9,13"/>
+                  <circle cx="7" cy="17" r="1"/>
+                  <circle cx="19" cy="6" r="1"/>
+                  <circle cx="20" cy="18" r="1"/>
+                </svg>
+              </div>
+              <div>
+                <span class="phase-beat__num">Phase 02 · Activation</span>
+                <h2>Material Release</h2>
+              </div>
+            </div>
+            <p>Targeted plasma pulses dislodge microscopic particles from surrounding rock without fracturing the broader terrain — activating only relevant matter for extraction.</p>
+          </article>
+
+          <article class="phase-beat act-card">
+            <div class="phase-beat__head">
+              <div class="phase-beat__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="2.5"/>
+                  <path d="M12 4a8 8 0 0 1 7.6 5.5"/>
+                  <path d="M20 12a8 8 0 0 1-5.5 7.6"/>
+                  <path d="M12 20a8 8 0 0 1-7.6-5.5"/>
+                  <path d="M4 12a8 8 0 0 1 5.5-7.6"/>
+                </svg>
+              </div>
+              <div>
+                <span class="phase-beat__num">Phase 03 · Consolidation</span>
+                <h2>Core Formation</h2>
+              </div>
+            </div>
+            <p>Refined elements and energy components converge inside the luminous core, forming a stable temporary buffer where harvested resources stratify for downstream transfer.</p>
+          </article>
+
+          <article class="phase-beat phase-beat--right act-card">
+            <div class="phase-beat__head">
+              <div class="phase-beat__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="7.5"/>
+                  <circle cx="12" cy="12" r="3.5" stroke-dasharray="2 2"/>
+                  <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22"/>
+                </svg>
+              </div>
+              <div>
+                <span class="phase-beat__num">Phase 04 · Filtration</span>
+                <h2>Capture &amp; Separation</h2>
+              </div>
+            </div>
+            <p>The porous multi-shell body filters and compresses material across graded zones, pre-sorting particle sizes and mineral grades before routing them into storage.</p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ACT 3: SCROLL-COUPLED 3D EXPLOSION -->
+      <section class="act act--explosion" id="act-3" aria-labelledby="explosion-title">
+        <div class="wrap">
+          <div class="act-panel act-card">
+            <span class="act-panel__kicker">Act 03 · Structural Disassembly</span>
+            <h2 id="explosion-title">7 watertight assemblies from Rhino 8.</h2>
+            <p>
+              CEU 2147 is modeled as a printable multi-part CAD assembly rather than a surface prop: the porous regolith sphere locks onto the central GRX-810+ chassis via a mechanical <span class="peek-trigger" data-peek="rhino-bayonet">bayonet twist-lock</span>, supported by four symmetrical legs.
+            </p>
+            <p>
+              Magneto-plasmic field impulses enable precise low-gravity hops, while the four articulated limbs handle touchdown, anchoring, and controlled surface traversal.
+            </p>
+            <div class="act-stat-row">
+              <span>429,036 → 125,012 tris</span>
+              <span>Baked Vertex AO</span>
+              <span>0 naked edges</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT 4: LIVE CLIPPING SECTION + LIGHT HANDOFF -->
+      <section class="act act--section" id="act-4" aria-labelledby="section-title">
+        <div class="wrap">
+          <div class="act-panel act-panel--light act-card">
+            <span class="act-panel__kicker">Act 04 · Live Clipping Section</span>
+            <h2 id="section-title">More shells, greater depth.</h2>
+            <p>
+              Cutting through the sphere reveals its planetary density gradient: four concentrically offset porous shells refract and diffuse the central core’s glow rather than exposing it flatly.
+            </p>
+            <p>
+              Printed additively from local regolith composite, the graded lattice responds to radiation, micrometeorites, and thermal stress — acting simultaneously as shield and atmospheric diffuser.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT 5: FREE INSPECTOR BRIDGE -->
+      <section class="act act--inspect-bridge" id="act-5" aria-labelledby="inspect-title">
+        <div class="wrap">
+          <div class="inspect-card act-card">
+            <span class="inspect-card__kicker">Act 05 · Interactive Inspection</span>
+            <h2 id="inspect-title">Inspect the native CAD model directly.</h2>
+            <p>
+              Take over the viewport in your browser: orbit all 7 assemblies freely across 360°, drive the explosion smoothly, or slice live through the four porous shells.
+            </p>
+            <button class="btn-primary-dark" type="button" data-inspect-open>
+              <span aria-hidden="true">◎</span>
+              <span>Launch Free 3D Inspector</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /#scrolly-stage -->
+
+    <!-- ==================== 3 COMPACT EDITORIAL BLOCKS (DAYLIGHT) =========== -->
+    <div class="editorial-wrap">
+
+      <!-- BLOCK 1: POSTER SHEET 2 (DRAWING + MATERIAL + NORMWERK) -->
+      <section class="editorial-section editorial-section--pure" id="zeichnung" aria-labelledby="drawing-title">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <span class="sec-eyebrow">01 · Poster Sheet 2 · Section &amp; Material Logic</span>
+              <h2 id="drawing-title">Orthographic Verification <em>&amp; Materials</em></h2>
+            </div>
+            <p class="sec-sub">Pixel-aligned Rhino elevations and sections in direct comparison - paired with material specs and closed-mesh topology checks. Drawings are shown as previews — full resolution on request: <a href="mailto:hello@arcfield.studio">hello@arcfield.studio</a>.</p>
+          </div>
+
+          <div class="drawing-grid">
+            <div class="compare-card">
+              <div class="compare-bar">
+                <div class="compare-tabs" role="group" aria-label="Select section plane">
+                  <button class="compare-tab" type="button" data-compare-plane="vertical" aria-pressed="true">Vertical · 1.90 m</button>
+                  <button class="compare-tab" type="button" data-compare-plane="horizontal" aria-pressed="false">Horizontal · Ø 1.19 m</button>
+                </div>
+                <span class="compare-legend" id="compare-legend">Elevation ↔ Section (1:1 aligned)</span>
+              </div>
+
+              <div class="compare-stage" id="compare-stage">
+                <img class="compare-layer" id="compare-before" src="assets/ortho-side-view.webp" alt="Orthographic side elevation of CEU 2147" width="1000" height="1214" loading="lazy">
+                <img class="compare-layer compare-layer--after" id="compare-after" src="assets/ortho-side-section.webp" alt="Orthographic vertical section through the four offset porous shells of CEU 2147" width="1000" height="1214" loading="lazy">
+
+                <div class="dim-rail" aria-hidden="true">
+                  <span class="dim-tick dim-tick--total">1.90 m</span>
+                  <span class="dim-tick">1.33 m Core</span>
+                  <span class="dim-tick">0.78 m Lock</span>
+                  <span class="dim-tick">0.00 m</span>
+                </div>
+
+                <div class="compare-divider" aria-hidden="true"></div>
+                <div class="compare-handle" aria-hidden="true">↔</div>
+                <span class="compare-label compare-label--left" id="compare-label-left">Side Elevation</span>
+                <span class="compare-label compare-label--right" id="compare-label-right">Vertical Section · 1.90 m</span>
+                <input class="compare-range" id="compare-range" type="range" min="0" max="100" value="50" aria-label="Slide to compare elevation and section">
+              </div>
+            </div>
+
+            <div class="material-col">
+              <p class="material-prose">
+                Structural load and environmental shielding are separated into two distinct material systems (<span class="peek-trigger" data-peek="material-contrast">preview material contrast</span>): an additively printed mineral composite envelope over a high-temperature metallic frame.
+              </p>
+
+              <article class="spec-box">
+                <div class="spec-box__head">
+                  <h3>Regolith Geopolymer Composite</h3>
+                  <span class="spec-box__tag">Outer Shell · Additive</span>
+                </div>
+                <p>Locally harvested regolith printed into a graded porous lattice. Shields against radiation, micrometeorites, and thermal shock while diffusing core light across four offset shells.</p>
+              </article>
+
+              <article class="spec-box">
+                <div class="spec-box__head">
+                  <h3>GRX-810+ Superalloy</h3>
+                  <span class="spec-box__tag">Structure &gt; 1,000 °C</span>
+                </div>
+                <p>Oxide-dispersion-strengthened superalloy forming the central chassis, four articulated legs, and mechanical <span class="peek-trigger" data-peek="rhino-bayonet">bayonet twist-lock</span> — rated for continuous operation above 1,000 °C.</p>
+              </article>
+
+              <aside class="normwerk-strip">
+                <span class="normwerk-strip__kicker">CAD Reality · Open Mesh → Closed Mesh</span>
+                <p>
+                  Preparing the print solid meant systematically resolving <span class="peek-trigger" data-peek="rhino-open-mesh">naked edges at the bayonet seam</span> until all 7 sub-assemblies closed with 0 non-manifold edges.
+                </p>
+                <a class="normwerk-strip__link" href="https://normwerk.arcfield.studio/" target="_blank" rel="noopener">
+                  Inspect STL topology locally in browser → normwerk.arcfield.studio
+                </a>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BLOCK 2: EVOLUTION SWITCHER GEN 01 - 04 -->
+      <section class="editorial-section" id="evolution" aria-labelledby="evo-title">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <span class="sec-eyebrow">02 · History &amp; Outlook · Form Evolution</span>
+              <h2 id="evo-title">Generation 01 to <em>04</em></h2>
+            </div>
+            <p class="sec-sub">Three conceptual milestones frame Generation 03 (CEU 2147) — the fully engineered 7-part CAD system.</p>
+          </div>
+
+          <div class="evo-bar">
+            <div class="evo-tabs" role="group" aria-label="Highlight generation">
+              <button class="evo-tab" type="button" data-evo-filter="all" aria-pressed="true">All 01–04</button>
+              <button class="evo-tab" type="button" data-evo-filter="1" aria-pressed="false">Gen 01</button>
+              <button class="evo-tab" type="button" data-evo-filter="2" aria-pressed="false">Gen 02</button>
+              <button class="evo-tab" type="button" data-evo-filter="3" aria-pressed="false">Gen 03 · 3D CAD</button>
+              <button class="evo-tab" type="button" data-evo-filter="4" aria-pressed="false">Gen 04</button>
+            </div>
+          </div>
+
+          <div class="evo-stage">
+            <article class="evo-card evo-card--concept" data-evo-card="1">
+              <div class="evo-card__media">
+                <img src="assets/evo-gen1.webp" alt="Generation 01 concept study: armored quadruped machine" width="960" height="1440" loading="lazy">
+                <span class="evo-card__pill">Concept Study</span>
+              </div>
+              <div class="evo-card__body">
+                <div class="evo-card__top">
+                  <h3>Gen 01</h3>
+                  <span>Early Mechanics</span>
+                </div>
+                <p>Heavy, enclosed armored dome on rigid legs. Purely utilitarian machine prior to porous filtration or diffused core illumination.</p>
+              </div>
+            </article>
+
+            <article class="evo-card evo-card--concept" data-evo-card="2">
+              <div class="evo-card__media">
+                <img src="assets/evo-gen2.webp" alt="Generation 02 concept study: first porous mineral sphere" width="960" height="1440" loading="lazy">
+                <span class="evo-card__pill">Concept Study</span>
+              </div>
+              <div class="evo-card__body">
+                <div class="evo-card__top">
+                  <h3>Gen 02</h3>
+                  <span>First Shell</span>
+                </div>
+                <p>First mineral Voronoi sphere enclosing a luminous core — single-layered, still leaving the central emitter too directly exposed.</p>
+              </div>
+            </article>
+
+            <article class="evo-card evo-card--cad" data-evo-card="3">
+              <div class="evo-card__media">
+                <img src="assets/evo-gen3.webp" alt="Generation 03 CEU 2147 with active thruster impulse" width="843" height="1264" loading="lazy">
+                <span class="evo-card__pill">CAD System · 7 Parts</span>
+              </div>
+              <div class="evo-card__body">
+                <div class="evo-card__top">
+                  <h3>Gen 03 · CEU 2147</h3>
+                  <span>Production</span>
+                </div>
+                <p>Fully modeled Rhino system: four offset porous shells, bayonet twist-lock, GRX-810+ quadruped base, and magneto-plasmic hop impulse.</p>
+                <button class="evo-card__cta" type="button" data-inspect-open>↑ Open in 3D Inspector</button>
+              </div>
+            </article>
+
+            <article class="evo-card evo-card--concept" data-evo-card="4">
+              <div class="evo-card__media">
+                <img src="assets/evo-gen4.webp" alt="Generation 04 concept study: autonomous swarm outlook" width="960" height="1440" loading="lazy">
+                <span class="evo-card__pill">Concept Study</span>
+              </div>
+              <div class="evo-card__body">
+                <div class="evo-card__top">
+                  <h3>Gen 04</h3>
+                  <span>Future Swarm</span>
+                </div>
+                <p>Speculative next iteration: ultra-light articulated limbs, finer lattice topology, and coordinated low-gravity swarm flight across dark terrain.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- BLOCK 3: ORIGINAL  POSTER EXHIBIT + ZOOM/PAN LIGHTBOX -->
+      <section class="editorial-section editorial-section--pure" id="plakat" aria-labelledby="plakat-title">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <span class="sec-eyebrow">03 · Original Poster · Print Exhibit</span>
+              <h2 id="plakat-title">Both Exhibition Sheets <em>in Full Detail</em></h2>
+            </div>
+            <p class="sec-sub">The original two-sheet presentation board. Sheets are shown as previews — full resolution on request: <a href="mailto:hello@arcfield.studio">hello@arcfield.studio</a>.</p>
+          </div>
+
+          <div class="poster-exhibit-grid">
+            <article class="print-sheet">
+              <button class="print-sheet__trigger" type="button" data-open-poster="1" aria-label="Open Original Poster Sheet 01 in full-screen zoom viewer">
+                <img src="assets/plakat-01-thumb.webp" alt="Original Poster Sheet 01: Core Extractor Unit, 4 operational phases, form and material logic" width="960" height="1954" loading="lazy">
+                <span class="print-sheet__zoom-badge">⊕ Fullscreen &amp; Zoom</span>
+              </button>
+              <div class="print-sheet__meta">
+                <div>
+                  <strong>Sheet 01 — System, Phases &amp; Alien Terrain</strong>
+                  <span>Operational phases · Material logic · Mobility</span>
+                </div>
+                <span class="mono">2250×4580</span>
+              </div>
+            </article>
+
+            <article class="print-sheet">
+              <button class="print-sheet__trigger" type="button" data-open-poster="2" aria-label="Open Original Poster Sheet 02 in full-screen zoom viewer">
+                <img src="assets/plakat-02-thumb.webp" alt="Original Poster Sheet 02: Orthographic sections, scale and mechanical assemblies" width="960" height="1954" loading="lazy">
+                <span class="print-sheet__zoom-badge">⊕ Fullscreen &amp; Zoom</span>
+              </button>
+              <div class="print-sheet__meta">
+                <div>
+                  <strong>Sheet 02 — Sections, Scale &amp; Construction</strong>
+                  <span>Vertical &amp; horizontal cuts · Assemblies · Details</span>
+                </div>
+                <span class="mono">2250×4580</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- BLOCK 4: SCALE PLATE (FREIGHTER) & COLOPHON -->
+      <section class="scale-plate" id="massstab" aria-labelledby="scale-title">
+        <img class="scale-plate__img" src="assets/context-freighter.webp" alt="Cargo bay filled with rows of glowing Core Extractor Units illustrating swarm scale" width="1500" height="1421" loading="lazy">
+        <div class="wrap scale-plate__content">
+          <div>
+            <span class="sec-eyebrow" style="color:var(--core-bright);">04 · Scale &amp; Infrastructure</span>
+            <h2 id="scale-title">Thousands of units in swarm deployment.</h2>
+          </div>
+          <p>
+            Each CEU stands 1.90 m tall — its true architecture emerges at scale: ferried inside orbital cargo holds and dispersed across asteroids and planetary crusts as living resource and telemetry infrastructure for Habitat 7.
+          </p>
+        </div>
+      </section>
+
+      <footer class="colophon">
+        <div class="wrap">
+          <div class="colophon-grid">
+            <div class="colophon-col">
+              <h3>Project &amp; Studio</h3>
+              <p><strong>CEU 2147 — Core Extractor Unit</strong><br>SPEC:DOMUS<br>Winter 2025/26</p>
+            </div>
+            <div class="colophon-col">
+              <h3>Toolchain</h3>
+              <p>Rhino 8 (7 Closed Meshes)<br>Blender 5.3 · Cycles AO · Draco glTF<br>Three.js · Vanilla JS · Zero CDN</p>
+            </div>
+            <div class="colophon-col">
+              <h3>Ecosystem</h3>
+              <ul>
+                <li><a href="../en.html">portfolio.arcfield.studio →</a></li>
+                <li><a href="https://normwerk.arcfield.studio/" target="_blank" rel="noopener">normwerk.arcfield.studio →</a></li>
+                <li><a href="https://arcfield.studio/" target="_blank" rel="noopener">arcfield.studio →</a></li>
+              </ul>
+            </div>
+            <div class="colophon-col">
+              <h3>Contact &amp; Legal</h3>
+              <ul>
+                <li><a href="mailto:hello@arcfield.studio">hello@arcfield.studio</a></li>
+                <li><a href="../privacy.html">Privacy</a></li>
+                <li><a href="../impressum.html">Imprint</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="colophon-bottom">
+            <span>© 2026 Arcfield Studio</span>
+            <span>Habitat 7 // CEU 2147 · <a href="index.html">DE</a> / EN</span>
+          </div>
+        </div>
+      </footer>
+
+    </div><!-- /.editorial-wrap -->
+  </main>
+
+  <!-- ==================== ORIGINAL POSTER ZOOM & PAN LIGHTBOX ============= -->
+  <div class="poster-lightbox" id="poster-lightbox" role="dialog" aria-modal="true" aria-label="Original Poster Zoom Viewer" hidden>
+    <div class="lightbox-bar">
+      <div class="lightbox-group" role="group" aria-label="Switch poster sheet">
+        <button class="lightbox-btn" type="button" data-lightbox-sheet="1" aria-pressed="true">Sheet 01</button>
+        <button class="lightbox-btn" type="button" data-lightbox-sheet="2" aria-pressed="false">Sheet 02</button>
+      </div>
+      <div class="lightbox-group" role="group" aria-label="Zoom level">
+        <button class="lightbox-btn" type="button" data-lightbox-zoom="1" aria-pressed="true">100%</button>
+        <button class="lightbox-btn" type="button" data-lightbox-zoom="1.75" aria-pressed="false">175%</button>
+        <button class="lightbox-btn" type="button" data-lightbox-zoom="2.5" aria-pressed="false">250%</button>
+      </div>
+      <button class="lightbox-btn" id="lightbox-close" type="button">× Close (ESC)</button>
+    </div>
+    <div class="lightbox-stage" id="lightbox-stage">
+      <img class="lightbox-img" id="lightbox-img" src="assets/plakat-01-thumb.webp" alt="">
+      <span class="lightbox-hint">Scroll wheel or double-click to zoom · Drag to pan</span>
+    </div>
+  </div>
+
+  <!-- ==================== CONTEXTUAL HOVER-PEEK SPECIMEN LOUPE ============ -->
+  <aside class="peek-loupe" id="peek-loupe" aria-hidden="true">
+    <div class="peek-loupe__head">
+      <span id="peek-loupe-code">RHINO CAD</span>
+      <span>1:1 SPECIMEN</span>
+    </div>
+    <img class="peek-loupe__img" id="peek-loupe-img" src="assets/peek/rhino-bayonet.webp" alt="">
+    <div class="peek-loupe__cap" id="peek-loupe-cap"></div>
+  </aside>
+
+  <script src="ceu-ui.js" defer></script>
+  <script type="module" src="ceu-3d.js"></script>
+<script>(function(){var K="arcfield-language",A="arcfield-alpha-language",L=["en","de","fr","es","hi","zh","ja"];function g(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}var q=new URLSearchParams(location.search).get("lang");var cur=L.indexOf(q)>-1?q:(L.indexOf(g(K))>-1?g(K):(L.indexOf(g(A))>-1?g(A):"en"));var sel=document.querySelector(".nw-af-lang");if(sel){sel.value=cur;sel.addEventListener("change",function(){var v=sel.value;s(K,v);s(A,v);var p=new URLSearchParams(location.search);p.set("lang",v);location.search=p.toString();});}})();</script></body>
+</html>
